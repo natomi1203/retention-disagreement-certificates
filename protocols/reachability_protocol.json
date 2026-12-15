@@ -1,0 +1,91 @@
+{
+  "protocol_version": "ptd_reachability_aware_aggregation_v1",
+  "state": "preregistered_design_only_source_unselected_results_unread",
+  "paper_id": "ptd-reachability-aware-aggregation",
+  "scientific_question": "Can a label-blind, structure-and-frontier-only interpolation between max-descendant and true-sum-mass aggregation be non-inferior to fixed aggregation while improving worst-condition robustness under finite-beam retrieval?",
+  "relationship_to_prior_studies": {
+    "first_paper": "context_only_not_pooled_not_reopened",
+    "second_paper": "context_only_not_pooled_not_reopened",
+    "diginetica": "reserved_for_the_second_paper_and_ineligible_for_third_paper_dataset_selection"
+  },
+  "gate": {
+    "name": "frontier_rank_mixture_v1",
+    "action": "continuous_rank_utility_mixture",
+    "formula": "utility=(1-alpha)*rank_utility(max_descendant)+alpha*rank_utility(true_sum_mass)",
+    "alpha_formula": "sigmoid(-2.0 + 3.0*beam_pressure + 2.0*sum_mass_dispersion - 1.0*max_score_concentration + 0.5*remaining_depth_fraction)",
+    "allowed_inputs": [
+      "tree_depth",
+      "remaining_tree_depth",
+      "sibling_descendant_counts",
+      "frontier_size",
+      "beam_width",
+      "sibling_max_descendant_scores",
+      "sibling_true_sum_mass_scores"
+    ],
+    "forbidden_inputs": [
+      "purchase_label",
+      "click_label",
+      "target_item",
+      "future_event",
+      "user_id",
+      "session_id",
+      "validation_metric",
+      "test_metric",
+      "post_outcome_hyperparameter"
+    ],
+    "rank_tie_break": "ascending stable child identifier",
+    "alpha_endpoint_contract": {
+      "zero": "exactly_max_descendant_rank_order",
+      "one": "exactly_true_sum_mass_rank_order"
+    },
+    "parameter_fitting": "forbidden_from_behavioral_outcomes"
+  },
+  "comparison_arms": ["max_descendant", "true_sum_mass", "reachability_aware_rank_mixture"],
+  "synthetic_study": {
+    "role": "mechanism_and_invariant_validation_only",
+    "factors": {
+      "branching_factor": [8, 32],
+      "beam_width": [600, 1200],
+      "descendant_mass_concentration": ["concentrated", "diffuse"],
+      "frontier_pressure": ["low", "high"],
+      "seed": [16630, 16631, 16632]
+    },
+    "outcome_role": "not_external_validation_and_not_a_basis_for_tuning_gate_constants"
+  },
+  "future_public_data_gate": {
+    "dataset_status": "unselected",
+    "ineligible_datasets": ["RetailRocket", "YOOCHOOSE", "DIGINETICA", "Dressipi 1M Fashion Sessions"],
+    "dressipi_exclusion_reason": "reserved outcome-unread for the fourth PTD safe-replacement study before either study selected or acquired a dataset",
+    "requirements_before_selection": [
+      "license_allows_local_research_use_without_raw_redistribution",
+      "event_schema_supports_strictly_earlier_history",
+      "chronological_train_validation_locked_test_partition_is_feasible",
+      "purchase_target_can_be_matched_to_a_target_blind_purchase_timed_context",
+      "train_observed_item_universe_can_be_enforced",
+      "untouched_locked_test_purchase_cohort_meets_a_predeclared_power_gate"
+    ],
+    "required_before_execution": [
+      "immutable_input_manifest",
+      "dataset_specific_split_and_power_gate",
+      "fixed_teacher_student_and_candidate_contract",
+      "fixed_compute_budget_and_no_clobber_output_prefix",
+      "independent_review_of_runtime_binding",
+      "validation_freeze_before_locked_test_access"
+    ]
+  },
+  "analysis": {
+    "primary_endpoint": "session_or_user_cluster_equal_weighted_purchase_recall_at_600",
+    "primary_claim": "noninferiority_to_best_fixed_rule_and_improved_worst_condition_robustness_under_the_preregistered_condition_grid",
+    "supporting_endpoint": "first_prune_correct_purchase_path_survival",
+    "inference": "paired_cluster_bootstrap_with_holm_correction_specified_in_the_future_dataset_specific_contract",
+    "interpretation": "Path survival is a preregistered diagnostic, not evidence of causal mediation."
+  },
+  "publication_constraints": {
+    "aggregate_outputs_only": true,
+    "raw_data_redistributed": false,
+    "locked_test_accessed": false,
+    "dataset_acquired": false,
+    "results_read": false,
+    "result_tuning_forbidden": true
+  }
+}

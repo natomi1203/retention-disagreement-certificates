@@ -1,0 +1,93 @@
+{
+  "arm_first_prune_path_survival": {
+    "max_descendant": 0.6788038038038038,
+    "true_sum_mass": 0.6766071627182738
+  },
+  "arm_recall_at_600": {
+    "max_descendant": 0.29056834612390164,
+    "true_sum_mass": 0.27296741185630075
+  },
+  "authorization_sha256": "e3eeaf0ee7a1f56dcde6aff9322caf33b2ae6f92f7647e9a74bcec3e4d94c911",
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 16630,
+  "candidate_manifest_sha256": "fdb0977d51ee37055b9f2c2aae18ef131228dcec8a7c553a56067ffc0f4bedd9",
+  "cell_summaries": [
+    {
+      "arm": "max_descendant",
+      "candidate_codes_sha256": "a3d5e41110d76718fe620fbf4dc7530002a8471646680f8a2bf89abd4a2007ae",
+      "first_prune_path_survival": 0.6694611277944611,
+      "recall_at_600": 0.2905405405405405,
+      "seed": 16630
+    },
+    {
+      "arm": "max_descendant",
+      "candidate_codes_sha256": "a55d56367067f0fb8afc104acf1b02da6243e6a6dce29fbf8ed5dd6016b79332",
+      "first_prune_path_survival": 0.67505005005005,
+      "recall_at_600": 0.2904988321654988,
+      "seed": 16631
+    },
+    {
+      "arm": "max_descendant",
+      "candidate_codes_sha256": "e94acaffbe24e9f1a0ef2d91115bc2656f8a31e38856117befa5fa24fa225348",
+      "first_prune_path_survival": 0.6919002335669002,
+      "recall_at_600": 0.29066566566566565,
+      "seed": 16632
+    },
+    {
+      "arm": "true_sum_mass",
+      "candidate_codes_sha256": "3fe872168961776811a469083e4ea0e229b6e9ceadae8b36e1d7a91de47f9e53",
+      "first_prune_path_survival": 0.6672922922922923,
+      "recall_at_600": 0.274315982649316,
+      "seed": 16630
+    },
+    {
+      "arm": "true_sum_mass",
+      "candidate_codes_sha256": "d9dc98ee468473049cd7b231eaf74376cbefa601b41d0bae05fc215d3920c7cd",
+      "first_prune_path_survival": 0.6728395061728395,
+      "recall_at_600": 0.2693526860193527,
+      "seed": 16631
+    },
+    {
+      "arm": "true_sum_mass",
+      "candidate_codes_sha256": "7aac83495c2435c45b96564483d4da1eee82bdccc9cfe190ce5c99313d37ac5a",
+      "first_prune_path_survival": 0.6896896896896897,
+      "recall_at_600": 0.27523356690023354,
+      "seed": 16632
+    }
+  ],
+  "clusters": 23976,
+  "condition": {
+    "beam_width": 600,
+    "branching_factor": 32,
+    "ordering": "train_only_svd_recursive_balanced_projection",
+    "return_k": 600
+  },
+  "dataset": "Amazon Reviews 2023: Musical Instruments",
+  "decision": "negative",
+  "labels": 23976,
+  "locked_test_labels_or_results_used": false,
+  "primary_true_sum_minus_max_recall": {
+    "ci95": [
+      -0.01956122789456123,
+      -0.015626737848960074
+    ],
+    "clusters": 23976,
+    "estimate": -0.01760093426760094
+  },
+  "privacy": "aggregate_only_no_query_user_item_history_vault_or_candidate_rows",
+  "production_authorization": false,
+  "protocol_sha256": "2957730cfb33ba4c25b34356fb27a91933707ee183875bd764cdc28b1164fa23",
+  "schema_version": "ptd_learned_ordering_validation_result_v1",
+  "split": "validation",
+  "state": "outcome_unread_validation_extension_complete",
+  "supporting_true_sum_minus_max_path_survival": {
+    "ci95": [
+      -0.005630630630630633,
+      0.00120954287620954
+    ],
+    "clusters": 23976,
+    "estimate": -0.002196641085529977
+  },
+  "validation_labels_accessed_once": true,
+  "validation_vault_sha256": "0a8a86e0ca6571c9462e1fe5c4f7535ba6ae85a4c87c50f30682b212081f2253"
+}

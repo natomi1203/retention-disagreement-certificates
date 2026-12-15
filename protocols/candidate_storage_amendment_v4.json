@@ -1,0 +1,25 @@
+{
+  "amendment_version": "ptd_reachability_candidate_storage_v4",
+  "created_date": "2026-12-15",
+  "state": "storage_only_amendment_before_label_admission",
+  "reason": "The audited validation array matrix used 785 MB and the same locked-test representation would exceed available local disk. Candidate and first-prune sets are therefore encoded as exact fixed-universe bitsets.",
+  "scientific_contract_changed": false,
+  "candidate_universe_size": 4100,
+  "candidate_set_size": 600,
+  "prefix_set_size": "registered beam width 600 or 1200",
+  "encoding": "little-endian np.packbits membership over zero-based item or prefix codes",
+  "validation_conversion_requires": [
+    "complete v1 array manifest",
+    "passing independent v1 array audit",
+    "per-row candidate popcount 600",
+    "per-row prefix popcount equal to beam width",
+    "source and converted content digests"
+  ],
+  "locked_test_generation": "write the same exact bitset representation directly before labels",
+  "outcome_isolation": {
+    "validation_labels_accessed": false,
+    "locked_test_labels_accessed": false,
+    "arm_metrics_computed": false,
+    "candidate_rerun_for_result_selection": false
+  }
+}

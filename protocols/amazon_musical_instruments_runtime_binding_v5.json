@@ -1,0 +1,49 @@
+{
+  "binding_version": "ptd_retention_disagreement_amazon_musical_instruments_runtime_v5",
+  "created_date": "2026-12-15",
+  "state": "execution_authorized_inputs_and_code_frozen_results_unread",
+  "git_revision": "a042edd4621376f45708c35e519587559c64380a",
+  "scientific_protocol": {
+    "path": "amazon_musical_instruments_execution_protocol_v4.json",
+    "sha256": "24a210a16e4eec63fe01c93e7cfb6cfd932918d02169bd4d9db772dfea623116"
+  },
+  "immutable_inputs": {
+    "compact_events_bytes": 58750064,
+    "compact_events_sha256": "5b30577b5fdefeb6e5ca159d1b210b9920cb29b87e1bbc9e8f71039237cb3a07",
+    "source_preflight_sha256": "03e55ef2127a7ff873ea4534583af210ce5b12911a0c22fa69505d85e0742c93",
+    "population_screen_sha256": "fce1953afcd16f2d0011e1ac8336ca00c89fb14e5207eb5ca97259da0184eafc"
+  },
+  "algorithm_sha256": {
+    "reference/tree_retrieval.py": "ccd0cf0b351fa4b98b3d1e1217a21a2de76aaea82e0c8b9269a99a6ffec93e32",
+    "reference/reachability_gate.py": "5d3aa0731ca18fb1a4467d2a6fd31f421b15627d2ed1a8bdf2920d99d3b98d94",
+    "reference/musical_instruments.py": "bae8dd17968c4c9a97396c675063bce34beb352ca04ac1263c5d57554f7cede0",
+    "scripts/prepare_amazon_musical_instruments_study.py": "193757c96eaf7e3d3a1423d5a015e5e87680c4189168171022f5b99c753b3dc4",
+    "scripts/fit_musical_instruments_teacher.py": "75b3ec8ddad4c933e4f2c9c501272960faa734145fc29173819a8411fddd1603",
+    "scripts/generate_musical_instruments_candidates.py": "a722e07860755fbc280ad42bebc863ee071e3d9c79b26916ddb9c9d893b3d09c",
+    "scripts/audit_musical_instruments_candidates.py": "0e50df3523657b613842c8038d99696347ba9a9833859aef0145e7d3ac2a6256",
+    "scripts/evaluate_musical_instruments_disagreement_gate.py": "37066056f45a6caf9013961cf5893fa8ac118af781faf1cc5322cfe93f093ad3",
+    "scripts/freeze_musical_instruments_candidates.py": "d00ec81dc20eaf255f28e915820edd29c51e50113f3299cd0c0b3f7ef7bc5649",
+    "scripts/authorize_musical_instruments_locked_labels.py": "6e04a356be4873e41efe50174f1cbae83de10ccb51e14717d86b56113de893f4",
+    "scripts/evaluate_musical_instruments_locked.py": "7ebf4402ed2fa5408f138dc309c49e9e581872717e29fd16ff58144b30315c22",
+    "scripts/audit_musical_instruments_completion.py": "9a5191b1f2e55b360282a0264123ee49516210962dc115c650d6afc49ee8b807"
+  },
+  "execution": {
+    "backend": "local_cpu",
+    "output_namespace": "research/ptd-reachability-aware-aggregation/runtime/amazon-musical-instruments-v4-r1",
+    "no_clobber": true,
+    "automatic_retry": false,
+    "candidate_smoke_required_before_full_pilot": true,
+    "locked_candidates_require_passing_frozen_pilot_gate": true,
+    "locked_labels_require_frozen_locked_candidates": true
+  },
+  "authorization": {
+    "prepare": true,
+    "train_only_teacher_fit": true,
+    "candidate_smoke": true,
+    "validation_label_free_pilot": true,
+    "locked_candidates_if_gate_passes": true,
+    "locked_labels_once_after_candidate_freeze": true,
+    "validation_labels": false,
+    "production": false
+  }
+}

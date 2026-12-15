@@ -1,0 +1,59 @@
+{
+  "protocol_version": "ptd_learned_ordering_unread_validation_v1",
+  "state": "frozen_before_full_candidates_and_validation_label_access",
+  "evidence_class": "prospective_outcome_unread_posthoc_robustness_extension",
+  "scientific_question": "Does the max-versus-true-sum Recall contrast remain observable under train-only data-driven balanced item orderings on the previously unopened Amazon Musical Instruments validation population?",
+  "admission_basis": {
+    "target_blind_audit": "evidence/learned_ordering_target_blind_audit_v1.json",
+    "all_three_seed_candidate_disagreement_rate": 1.0,
+    "behavioral_labels_used_for_admission": false
+  },
+  "population": {
+    "split": "validation",
+    "user_clusters": 23976,
+    "labels": 23976,
+    "contexts_sha256": "e3ca9bb070a227cd57de7e3032b7531f8489a07d72128fa18861662b6212058a",
+    "contexts_manifest_sha256": "a9e05b7501eb900db5e913eab06ff90c5a56d163dd0b0510c48883f7fe275730",
+    "validation_vault_sha256": "0a8a86e0ca6571c9462e1fe5c4f7535ba6ae85a4c87c50f30682b212081f2253",
+    "validation_labels_accessed_at_freeze": false
+  },
+  "ordering": {
+    "parent_amendment": "learned_ordering_robustness_amendment_v1.json",
+    "method": "train_only_svd_recursive_balanced_projection",
+    "seeds": [16630, 16631, 16632],
+    "selection_after_pilot": false,
+    "all_registered_seeds_retained": true
+  },
+  "retrieval": {
+    "arms": ["max_descendant", "true_sum_mass"],
+    "branching_factor": 32,
+    "beam_width": 600,
+    "return_k": 600,
+    "expected_candidate_cells": 6
+  },
+  "analysis": {
+    "primary_estimand": "user-equal true-sum-minus-max Recall@600 averaged over the three frozen ordering seeds",
+    "direction": "two-sided descriptive contrast; no superiority claim was selected",
+    "supporting_estimand": "true-sum-minus-max first-prune path survival",
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 16630,
+    "decision": "positive if the paired 95% interval is above zero, negative if below zero, otherwise inconclusive",
+    "multiplicity": "one primary contrast; no adjustment"
+  },
+  "execution": {
+    "candidate_output_directory": "research/ptd-reachability-aware-aggregation/runtime/amazon-musical-instruments-learned-validation-v1/candidates",
+    "authorization_output": "research/ptd-reachability-aware-aggregation/runtime/amazon-musical-instruments-learned-validation-v1/validation-label-authorization.json",
+    "aggregate_result_output": "research/ptd-reachability-aware-aggregation/evidence/learned_ordering_validation_result_v1.json",
+    "no_clobber": true,
+    "validation_labels_may_open_only_after_complete_candidate_manifest": true,
+    "locked_test_labels_or_results_used": false
+  },
+  "forbidden": [
+    "changing the orderings, seeds, geometry, metric, or bootstrap after validation access",
+    "using locked-test labels",
+    "describing this extension as preregistered with the original third study",
+    "pooling this estimate with the hash-tree result",
+    "publishing row-level candidates, labels, users, items, histories, or local paths"
+  ],
+  "production_authorization": false
+}

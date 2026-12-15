@@ -1,0 +1,38 @@
+{
+  "amendment_version": "ptd_retention_disagreement_finite_sample_certificate_v1",
+  "state": "frozen_posthoc_label_free_analysis_before_certificate_generation",
+  "parent_diagnostic": "retention_disagreement_extension_v1.json",
+  "purpose": "Convert observed cluster-level candidate disagreement into an exact upper confidence bound on any bounded candidate-metric contrast and a minimum-effect label-admission decision.",
+  "evidence_class": "posthoc_label_free_diagnostic_only",
+  "statistical_unit": "independent customer or user cluster; a cluster disagrees if any compared query candidate set differs",
+  "confidence_method": {
+    "name": "one-sided Clopper-Pearson binomial upper limit",
+    "confidence_level": 0.95,
+    "minimum_effect_of_interest": 0.005,
+    "decision": "stop before label admission when the upper disagreement-probability limit is below the minimum effect of interest"
+  },
+  "registered_applications": {
+    "online_retail_validation": {"disagreeing_clusters": 0, "total_clusters": 1959},
+    "online_retail_locked_test": {"disagreeing_clusters": 0, "total_clusters": 2690},
+    "amazon_musical_instruments_target_blind_pilot": {"disagreeing_clusters": 4096, "total_clusters": 4096}
+  },
+  "allowed_inputs": [
+    "target-blind candidate disagreement counts",
+    "outcome-independent eligible cluster counts",
+    "prespecified minimum effect of interest"
+  ],
+  "forbidden_inputs": [
+    "purchase labels",
+    "target item identities",
+    "Recall values",
+    "validation or locked-test effect estimates",
+    "post-certificate threshold tuning"
+  ],
+  "claim_boundary": [
+    "This amendment is post hoc and does not alter either completed confirmatory decision.",
+    "Passing the certificate establishes informativeness only, not effect direction or quality.",
+    "The binomial confidence statement requires independent clusters and the frozen disagreement definition.",
+    "No causal, online, or production claim is authorized."
+  ],
+  "production_authorization": false
+}

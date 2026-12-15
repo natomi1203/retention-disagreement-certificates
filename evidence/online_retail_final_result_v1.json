@@ -1,0 +1,258 @@
+{
+  "artifact_sha256": {
+    "execution_protocol": "a694af55cb8b629e6731494fa4486fbab272378339b80b48ffb7bc48278f6302",
+    "implementation_amendment": "409f218b8487a7aee1b51ac4bfec7fddff34c6cd218fc32e23ab979cf83d6f83",
+    "locked_test": {
+      "aggregate_result_sha256": "eec3fc45fd0f3ca505239bdc0ed06d28e7e21c9b63d11f6eccb40ab275ba62e8",
+      "authorization_sha256": "7ac97b70e8c0af1ea3673a685e67774fb45255e158a67404c1b391e70bf7a3fd",
+      "freeze_sha256": "9398f036d1ddae386715bad551df48a7bdfb9d65fbd3daee4b72c202bbc61312",
+      "independent_audit_sha256": "3c08cf5b959aed71ab02d3e9aaeadd2e81087ad090ad91ddd53a3632cf4c68fa",
+      "trace_manifest_sha256": "1fff46157f495abe0ad2596cd23b36690446550b7477bd2cfee47f706e8b4dd1"
+    },
+    "parent_protocol": "30e1049f2cae114507954b178af79a5065cd9800a378f8e27e16f32302dc939b",
+    "storage_amendment": "84b4ecf65eada75cf25ba74608290cebbc560babc836fbc6c01c85b1475f3186",
+    "synthetic_map": "a5e9117a91b881fe57b88ccfddec052f55790518d4640eaa4f1b3cb109ed51c9",
+    "teacher_manifest": "7159dbdf97496af53f66bf5c28944e1dd703a8ac69978020a293dc9da04ce19e",
+    "validation": {
+      "aggregate_result_sha256": "429a9aea9ce87ceab3742021c0053ae3ea03e597b8906fb569d88654376554a3",
+      "authorization_sha256": "04d9ce92a5a20e398277ed39412834188e48e30f8472de4aa5f9628693e2e4c3",
+      "freeze_sha256": "1284295233b1311cd3db34cb1c032fc6553ce8dcd7a49d2049023a7dbd3313a3",
+      "independent_audit_sha256": "b904abb1bd6f45f52fce1e02bf0080977285ce2a0597994af05ef7b40f4f5866",
+      "trace_manifest_sha256": "0a564c62a2f1f4ffb9dfd28f2a69ed601107959d4abde5940236092256fed5e0"
+    }
+  },
+  "completed_date": "2026-12-15",
+  "confirmatory_decision": {
+    "conclusion": "The adaptive arm was exactly equivalent to both fixed arms in every registered real-data cell and did not improve worst-condition robustness.",
+    "positive_claim_eligible_locked_test": false,
+    "positive_claim_eligible_validation": false,
+    "scope": "One train-only co-purchase teacher, one public transaction dataset, two branching factors, two beam widths, and three fixed tree seeds."
+  },
+  "dataset": "UCI Online Retail II",
+  "execution_integrity": {
+    "bootstrap_repetitions": 10000,
+    "candidate_and_prefix_equivalent_condition_seed_comparisons": 24,
+    "candidate_cells_per_split": 36,
+    "expected_equivalent_condition_seed_comparisons": 24,
+    "holm_family_size": 4,
+    "locked_test_independent_audit_passed": true,
+    "synthetic_cells": 48,
+    "validation_frozen_before_locked_test": true,
+    "validation_independent_audit_passed": true
+  },
+  "locked_test": {
+    "customer_clusters": 2690,
+    "first_prune_path_survival": {
+      "aggregate_arm_rates": {
+        "max_descendant": 0.7626367169555677,
+        "reachability_aware_rank_mixture": 0.7626367169555677,
+        "true_sum_mass": 0.7626367169555677
+      },
+      "condition_arm_rates": {
+        "b32_w1200": {
+          "max_descendant": 0.8442782242125421,
+          "reachability_aware_rank_mixture": 0.8442782242125421,
+          "true_sum_mass": 0.8442782242125421
+        },
+        "b32_w600": {
+          "max_descendant": 0.6809952096985934,
+          "reachability_aware_rank_mixture": 0.6809952096985934,
+          "true_sum_mass": 0.6809952096985934
+        },
+        "b8_w1200": {
+          "max_descendant": 0.8442782242125421,
+          "reachability_aware_rank_mixture": 0.8442782242125421,
+          "true_sum_mass": 0.8442782242125421
+        },
+        "b8_w600": {
+          "max_descendant": 0.6809952096985934,
+          "reachability_aware_rank_mixture": 0.6809952096985934,
+          "true_sum_mass": 0.6809952096985934
+        }
+      },
+      "noninferiority_to_best_fixed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 0.00039996000399960006,
+        "margin": 0.005,
+        "raw_one_sided_p": 9.999000099990002e-05
+      },
+      "worst_condition_robustness": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 1.0,
+        "raw_one_sided_p": 1.0
+      }
+    },
+    "queries": 7247,
+    "recall_at_600": {
+      "aggregate_arm_rates": {
+        "max_descendant": 0.6809952096985934,
+        "reachability_aware_rank_mixture": 0.6809952096985934,
+        "true_sum_mass": 0.6809952096985934
+      },
+      "condition_arm_rates": {
+        "b32_w1200": {
+          "max_descendant": 0.6809952096985934,
+          "reachability_aware_rank_mixture": 0.6809952096985934,
+          "true_sum_mass": 0.6809952096985934
+        },
+        "b32_w600": {
+          "max_descendant": 0.6809952096985934,
+          "reachability_aware_rank_mixture": 0.6809952096985934,
+          "true_sum_mass": 0.6809952096985934
+        },
+        "b8_w1200": {
+          "max_descendant": 0.6809952096985934,
+          "reachability_aware_rank_mixture": 0.6809952096985934,
+          "true_sum_mass": 0.6809952096985934
+        },
+        "b8_w600": {
+          "max_descendant": 0.6809952096985934,
+          "reachability_aware_rank_mixture": 0.6809952096985934,
+          "true_sum_mass": 0.6809952096985934
+        }
+      },
+      "noninferiority_to_best_fixed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 0.00039996000399960006,
+        "margin": 0.005,
+        "raw_one_sided_p": 9.999000099990002e-05
+      },
+      "worst_condition_robustness": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 1.0,
+        "raw_one_sided_p": 1.0
+      }
+    },
+    "unique_query_items": 124531
+  },
+  "privacy": "Aggregate evidence only; no raw events, customers, invoices, items, queries, candidate rows, local paths, credentials, or internal URIs.",
+  "production_authorization": false,
+  "schema_version": "ptd_reachability_online_retail_final_v1",
+  "source_doi": "10.24432/C5CG6D",
+  "state": "completed_confirmatory_null_result",
+  "synthetic_mechanism_check": {
+    "adaptive_alpha_range": [
+      0.7795558939218982,
+      0.9617858951822061
+    ],
+    "cells_where_fixed_arms_differed_on_target_retention": 24,
+    "interpretation": "The gate can alter synthetic retention, but the real-data fixed arms induced identical retained sets in the registered grid."
+  },
+  "validation": {
+    "customer_clusters": 1959,
+    "first_prune_path_survival": {
+      "aggregate_arm_rates": {
+        "max_descendant": 0.7523775517990273,
+        "reachability_aware_rank_mixture": 0.7523775517990273,
+        "true_sum_mass": 0.7523775517990273
+      },
+      "condition_arm_rates": {
+        "b32_w1200": {
+          "max_descendant": 0.8271851993739593,
+          "reachability_aware_rank_mixture": 0.8271851993739593,
+          "true_sum_mass": 0.8271851993739593
+        },
+        "b32_w600": {
+          "max_descendant": 0.6775699042240954,
+          "reachability_aware_rank_mixture": 0.6775699042240954,
+          "true_sum_mass": 0.6775699042240954
+        },
+        "b8_w1200": {
+          "max_descendant": 0.8271851993739593,
+          "reachability_aware_rank_mixture": 0.8271851993739593,
+          "true_sum_mass": 0.8271851993739593
+        },
+        "b8_w600": {
+          "max_descendant": 0.6775699042240954,
+          "reachability_aware_rank_mixture": 0.6775699042240954,
+          "true_sum_mass": 0.6775699042240954
+        }
+      },
+      "noninferiority_to_best_fixed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 0.00039996000399960006,
+        "margin": 0.005,
+        "raw_one_sided_p": 9.999000099990002e-05
+      },
+      "worst_condition_robustness": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 1.0,
+        "raw_one_sided_p": 1.0
+      }
+    },
+    "queries": 4761,
+    "recall_at_600": {
+      "aggregate_arm_rates": {
+        "max_descendant": 0.6775699042240954,
+        "reachability_aware_rank_mixture": 0.6775699042240954,
+        "true_sum_mass": 0.6775699042240954
+      },
+      "condition_arm_rates": {
+        "b32_w1200": {
+          "max_descendant": 0.6775699042240954,
+          "reachability_aware_rank_mixture": 0.6775699042240954,
+          "true_sum_mass": 0.6775699042240954
+        },
+        "b32_w600": {
+          "max_descendant": 0.6775699042240954,
+          "reachability_aware_rank_mixture": 0.6775699042240954,
+          "true_sum_mass": 0.6775699042240954
+        },
+        "b8_w1200": {
+          "max_descendant": 0.6775699042240954,
+          "reachability_aware_rank_mixture": 0.6775699042240954,
+          "true_sum_mass": 0.6775699042240954
+        },
+        "b8_w600": {
+          "max_descendant": 0.6775699042240954,
+          "reachability_aware_rank_mixture": 0.6775699042240954,
+          "true_sum_mass": 0.6775699042240954
+        }
+      },
+      "noninferiority_to_best_fixed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 0.00039996000399960006,
+        "margin": 0.005,
+        "raw_one_sided_p": 9.999000099990002e-05
+      },
+      "worst_condition_robustness": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "holm_adjusted_p": 1.0,
+        "raw_one_sided_p": 1.0
+      }
+    },
+    "unique_query_items": 78826
+  }
+}

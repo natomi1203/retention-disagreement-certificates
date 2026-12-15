@@ -1,0 +1,102 @@
+{
+  "protocol_version": "ptd_reachability_online_retail_v2",
+  "parent_protocol": "reachability_protocol.json#ptd_reachability_aware_aggregation_v1",
+  "created_date": "2026-12-15",
+  "state": "source_acquired_preflight_passed_results_unread",
+  "dataset": {
+    "name": "UCI Online Retail II",
+    "doi": "10.24432/C5CG6D",
+    "official_page": "https://archive.ics.uci.edu/dataset/502/online%2Bretail%2Bii",
+    "download_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "license": "CC BY 4.0",
+    "archive_bytes": 45622418,
+    "archive_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "raw_rows": 1067371,
+    "raw_data_redistributed": false
+  },
+  "normalization": {
+    "positive_event": "non-cancelled invoice line with positive quantity, positive price, nonmissing customer, item, and timestamp",
+    "cancellation_rule": "exclude invoice identifiers beginning with C case-insensitively",
+    "duplicate_rule": "keep first exact invoice-item-customer-timestamp-quantity-price duplicate",
+    "analysis_cluster": "customer",
+    "query_unit": "invoice",
+    "simultaneous_event_rule": "all items in one invoice are labels at one timestamp and never enter their own history",
+    "minimum_strict_history_items": 5,
+    "maximum_history_items": 20,
+    "item_eligibility": "observed before 2011-04-01 in a retained positive event",
+    "clean_rows": 779423,
+    "customers": 5878,
+    "items": 4631,
+    "invoices": 37033
+  },
+  "chronological_split": {
+    "train": {"start_inclusive": "2009-12-01", "end_exclusive": "2011-04-01"},
+    "validation": {"start_inclusive": "2011-04-01", "end_exclusive": "2011-08-01"},
+    "locked_test": {"start_inclusive": "2011-08-01", "end_inclusive": "source_end"},
+    "selection_basis": "date coverage and eligibility counts only; no arm candidate or metric was computed",
+    "eligible_customer_clusters": {"train": 3021, "validation": 1962, "locked_test": 2700},
+    "eligible_queries": {"train": 18015, "validation": 4766, "locked_test": 7267},
+    "eligible_labels": {"train": 363030, "validation": 79426, "locked_test": 126498},
+    "minimum_locked_test_customer_clusters": 1877,
+    "power_gate_passed": true
+  },
+  "teacher": {
+    "name": "train_only_smoothed_copurchase_teacher_v1",
+    "catalog_items": 4100,
+    "formula": "score(item|history)=log1p(train_item_frequency[item])+2*log1p(sum_{h in unique(last20 history)} train_same_invoice_copurchase[h,item])",
+    "fit_partition": "train_only",
+    "current_invoice_or_future_input": false,
+    "behavioral_outcome_tuning": false
+  },
+  "tree_and_arms": {
+    "tree_assignment": "ascending sha256(seed:item_code) into a minimum-depth balanced tree",
+    "tree_seeds": [16630, 16631, 16632],
+    "branching_factors": [8, 32],
+    "beam_widths": [600, 1200],
+    "return_k": 600,
+    "arms": ["max_descendant", "true_sum_mass", "reachability_aware_rank_mixture"],
+    "adaptive_gate": "frontier_rank_mixture_v1 unchanged from parent protocol",
+    "conditions": ["b8_w600", "b8_w1200", "b32_w600", "b32_w1200"],
+    "candidate_cells_per_split": 36,
+    "validation_before_locked_test": true
+  },
+  "analysis": {
+    "primary_metric": "customer_cluster_equal_weighted_invoice_item_recall_at_600",
+    "supporting_metric": "customer_cluster_equal_weighted_first_prune_target_path_survival",
+    "seed_handling": "average customer-condition-arm rates over seeds before cluster bootstrap",
+    "aggregate_functional": "mean over the four registered beam/tree conditions",
+    "best_fixed_comparator": "maximum aggregate mean of max_descendant and true_sum_mass recomputed within every bootstrap draw",
+    "noninferiority_margin_absolute": 0.005,
+    "robustness_functional": "min_condition(adaptive)-max(min_condition(max_descendant),min_condition(true_sum_mass))",
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 16630,
+    "multiplicity_family": [
+      "recall_noninferiority_to_best_fixed",
+      "recall_worst_condition_superiority",
+      "path_survival_noninferiority_to_best_fixed",
+      "path_survival_worst_condition_superiority"
+    ],
+    "multiplicity_correction": "Holm",
+    "positive_claim_gate": "Recall noninferiority lower confidence bound exceeds -0.005 and Recall robustness lower confidence bound exceeds 0 with both Holm-adjusted one-sided p-values below 0.05",
+    "interpretation": "path survival is a supporting diagnostic, not causal mediation"
+  },
+  "execution": {
+    "backend": "local_cpu",
+    "paid_cloud_jobs": false,
+    "no_clobber": true,
+    "automatic_retry": false,
+    "validation_candidates_before_labels": true,
+    "locked_test_requires_frozen_validation_result": true,
+    "publication": "aggregate_only"
+  },
+  "authorization": {
+    "basis": "user explicitly instructed completion using obtainable data",
+    "source_normalization": true,
+    "synthetic_mechanism_map": true,
+    "teacher_fit": true,
+    "validation_candidates_and_once_only_evaluation": true,
+    "locked_test_candidates_and_once_only_evaluation_after_validation_freeze": true,
+    "production_or_serving_change": false
+  }
+}

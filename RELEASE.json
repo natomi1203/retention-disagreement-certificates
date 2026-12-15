@@ -1,0 +1,16 @@
+{
+  "schema_version": "retention_disagreement_public_release_v1",
+  "title": "Before Opening Labels: Finite-Sample Retention-Disagreement Certificates for Tree Retrieval",
+  "author": "Naoyuki Tomita",
+  "affiliation": "Independent Researcher, Tokyo, Japan",
+  "version": "1.0.0",
+  "release_date": "2026-12-15",
+  "source_revision": "f2b9f3030acb9c9d68bf67da5138e464bf5ffa72",
+  "pdf_sha256": "a0884fc1c0f181d37438eaec9fc3028849294f4f718637c2a6984fbf7fe5ac86",
+  "evidence_files": 11,
+  "protocol_files": 20,
+  "raw_data_published": false,
+  "row_level_candidates_published": false,
+  "identifiers_published": false,
+  "production_authorization": false
+}

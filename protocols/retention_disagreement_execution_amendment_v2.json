@@ -1,0 +1,13 @@
+{
+  "amendment_version": "ptd_retention_disagreement_execution_v2",
+  "created_date": "2026-12-15",
+  "state": "output_binding_correction_before_publication",
+  "parent_contract": "retention_disagreement_extension_v1.json",
+  "reason": "The first private synthetic output omitted the execution-contract SHA-256 from its payload. The metric grid and implementation were valid, but the output was not self-binding.",
+  "scientific_contract_changed": false,
+  "metric_values_changed": false,
+  "behavioral_labels_accessed": false,
+  "old_output_disposition": "preserved_in_ignored_runtime_as_nonfinal_nonpublic_output",
+  "replacement_output": "fresh no-clobber identity with contract_sha256 field",
+  "production_authorization": false
+}

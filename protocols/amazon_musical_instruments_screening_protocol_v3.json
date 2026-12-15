@@ -1,0 +1,63 @@
+{
+  "protocol_version": "ptd_retention_disagreement_amazon_musical_instruments_screening_v3",
+  "created_date": "2026-12-15",
+  "state": "source_preflight_passed_population_screen_authorized",
+  "source_preflight": {
+    "sha256": "03e55ef2127a7ff873ea4534583af210ce5b12911a0c22fa69505d85e0742c93",
+    "state": "preflight_passed_execution_still_unauthorized",
+    "compact_events_bytes": 58750064,
+    "compact_events_sha256": "5b30577b5fdefeb6e5ca159d1b210b9920cb29b87e1bbc9e8f71039237cb3a07"
+  },
+  "population": {
+    "eligible_users": "at least eight distinct verified-purchase review timestamps",
+    "same_timestamp_grouping": true,
+    "minimum_strict_history_groups": 5,
+    "history_for_all_evaluation_splits": "all timestamp groups before the final three; held-out groups never enter candidate features",
+    "split_assignment": {
+      "calibration": "third-last strict timestamp group",
+      "validation": "second-last strict timestamp group",
+      "locked_test": "last strict timestamp group"
+    },
+    "analysis_cluster": "user",
+    "target_unit": "unique parent_asin in the held-out timestamp group"
+  },
+  "catalog": {
+    "size": 50000,
+    "selection": "highest train-only event frequency with parent_asin lexical tie break",
+    "heldout_target_rule": "only train-catalog parent_asin values are evaluable",
+    "nontrain_items_in_history": false
+  },
+  "structural_identifiability": {
+    "branching_factors": [8, 32],
+    "beam_widths": [600, 1200],
+    "require_internal_pruning_for_every_condition": true
+  },
+  "population_gates": {
+    "minimum_user_clusters_per_heldout_split": 1877,
+    "minimum_unique_evaluable_labels_per_heldout_split": 1877,
+    "minimum_train_catalog_items": 50000
+  },
+  "screening_outputs": [
+    "eligible user and train event counts",
+    "train-observed item and fixed catalog counts",
+    "per-split eligible cluster, query-group, and label counts",
+    "tree level sizes and structural internal-pruning gates"
+  ],
+  "forbidden_screening_outputs": [
+    "candidate rankings",
+    "teacher scores",
+    "arm disagreement",
+    "Recall or path-survival metrics",
+    "validation or locked-test arm outcomes"
+  ],
+  "authorization": {
+    "population_and_structural_screen": true,
+    "model_fit": false,
+    "candidate_generation": false,
+    "label_vault_publication": false,
+    "behavioral_evaluation": false,
+    "production": false
+  },
+  "failure_action": "terminal stop for this source identity before model fit",
+  "publication": "aggregate screening evidence only; no user, item, timestamp, or target rows"
+}

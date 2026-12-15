@@ -1,0 +1,46 @@
+{
+  "amendment_version": "ptd_train_only_learned_ordering_robustness_v1",
+  "state": "frozen_posthoc_target_blind_before_execution",
+  "purpose": "Test whether the retention-disagreement audit remains operational under a train-only data-driven item ordering instead of the hash-balanced ordering used by the completed studies.",
+  "evidence_class": "posthoc_target_blind_structural_robustness_only",
+  "inputs": {
+    "dataset": "Amazon Reviews 2023 Musical Instruments",
+    "transitions_sha256": "73fc21498ccf72b5c47b1cde08516cddf8ea402324c2f85c37dc50fed881bd2c",
+    "popularity_sha256": "cc2dd55e5de35e084fe81049828745b458477a6675c00d1d34a4d78d843c76a0",
+    "target_blind_contexts_sha256": "46b235ac1a82f57e3059687455f3d100ee576bc1a3e24a9ea1dfb43d9ccade38",
+    "contexts_manifest_sha256": "a9e05b7501eb900db5e913eab06ff90c5a56d163dd0b0510c48883f7fe275730"
+  },
+  "ordering": {
+    "name": "train_only_svd_recursive_balanced_projection",
+    "matrix": "log1p of symmetrized train-only sequential co-purchase counts",
+    "svd_components": 24,
+    "svd_iterations": 7,
+    "svd_seed": 16630,
+    "recursive_ordering_seeds": [16630, 16631, 16632],
+    "partition_rule": "at each fixed-capacity tree block, sort item embeddings by a seed- and path-specific random projection and recurse",
+    "labels_used": false
+  },
+  "retrieval": {
+    "arms": ["max_descendant", "true_sum_mass"],
+    "branching_factor": 32,
+    "beam_width": 600,
+    "return_k": 600,
+    "target_blind_pilot_contexts": 4096
+  },
+  "outputs": [
+    "per-seed first-prune disagreement rate",
+    "per-seed final-candidate disagreement rate",
+    "per-seed mean retained-set Jaccard",
+    "tree and input digests"
+  ],
+  "forbidden": [
+    "target items",
+    "validation labels",
+    "locked-test labels",
+    "Recall or path-survival metrics",
+    "outcome-conditioned tree selection",
+    "changing the completed locked conclusions"
+  ],
+  "claim_boundary": "This audit checks transfer of the diagnostic to one train-only data-driven ordering; it is not a learned end-to-end retriever and supplies no behavioral effectiveness evidence.",
+  "production_authorization": false
+}

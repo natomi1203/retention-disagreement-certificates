@@ -1,0 +1,34 @@
+{
+  "protocol_version": "ptd_reachability_online_retail_v3",
+  "supersedes_for_execution": "online_retail_execution_protocol_v2.json#ptd_reachability_online_retail_v2",
+  "created_date": "2026-12-15",
+  "state": "implementation_aligned_preflight_passed_results_unread",
+  "reason": "The v2 count-only preflight allowed non-train-observed products to contribute to the minimum history length. The executable teacher and tree cannot represent those products. Before fitting or arm inference, v3 applies train-observed eligibility to both history and targets and freezes the corrected population.",
+  "unchanged": {
+    "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "split_boundaries": ["2011-04-01", "2011-08-01"],
+    "arms": ["max_descendant", "true_sum_mass", "reachability_aware_rank_mixture"],
+    "tree_seeds": [16630, 16631, 16632],
+    "branching_factors": [8, 32],
+    "beam_widths": [600, 1200],
+    "noninferiority_margin_absolute": 0.005,
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 16630
+  },
+  "history_and_target_rule": "Only products observed in retained train events before 2011-04-01 may enter history, teacher fitting, the candidate catalog, or held-out labels.",
+  "corrected_population": {
+    "train_observed_items": 4100,
+    "eligible_customer_clusters": {"train": 3021, "validation": 1959, "locked_test": 2690},
+    "eligible_queries": {"train": 18015, "validation": 4761, "locked_test": 7247},
+    "eligible_labels": {"train": 363030, "validation": 79414, "locked_test": 126407},
+    "minimum_locked_test_customer_clusters": 1877,
+    "power_gate_passed": true
+  },
+  "outcome_isolation": {
+    "teacher_fitted": false,
+    "candidate_generated": false,
+    "arm_metric_computed": false,
+    "validation_or_locked_arm_result_read": false
+  }
+}

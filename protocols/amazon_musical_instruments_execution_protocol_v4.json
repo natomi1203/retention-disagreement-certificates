@@ -1,0 +1,105 @@
+{
+  "protocol_version": "ptd_retention_disagreement_amazon_musical_instruments_execution_v4",
+  "created_date": "2026-12-15",
+  "state": "scientific_contract_frozen_runtime_binding_pending_results_unread",
+  "study_role": "fresh_external_short_paper_extension",
+  "source_boundary": {
+    "source_preflight_sha256": "03e55ef2127a7ff873ea4534583af210ce5b12911a0c22fa69505d85e0742c93",
+    "population_screen_sha256": "fce1953afcd16f2d0011e1ac8336ca00c89fb14e5207eb5ca97259da0184eafc",
+    "compact_events_sha256": "5b30577b5fdefeb6e5ca159d1b210b9920cb29b87e1bbc9e8f71039237cb3a07",
+    "prior_arm_or_behavioral_outcomes_read": false,
+    "same_corpus_family_as_fourth_study": true,
+    "category_overlap_with_fourth_study": false
+  },
+  "population": {
+    "eligible_users_before_catalog_filter": 30087,
+    "fixed_train_catalog_items": 50000,
+    "minimum_strict_history_groups": 5,
+    "history_for_all_heldout_splits": "train groups before the final three only",
+    "split_counts": {
+      "calibration": {"user_clusters": 24261, "labels": 24265},
+      "validation": {"user_clusters": 23976, "labels": 23976},
+      "locked_test": {"user_clusters": 23039, "labels": 23040}
+    },
+    "validation_pilot_contexts": 4096,
+    "validation_pilot_selection": "lowest SHA-256 query keys; target identities are not inputs",
+    "validation_labels_remain_sealed": true
+  },
+  "teacher": {
+    "name": "train_only_sparse_sequential_copurchase_teacher_v1",
+    "formula": "log1p(train_item_frequency)+2*log1p(sum of train-only prior-item transition counts from unique last-20 history)",
+    "fit_partition": "train groups only",
+    "heldout_labels_used": false,
+    "future_events_used": false
+  },
+  "retrieval": {
+    "arms": ["max_descendant", "true_sum_mass", "reachability_aware_rank_mixture"],
+    "branching_factor": 32,
+    "beam_width": 600,
+    "return_k": 600,
+    "tree_seeds": [16630, 16631, 16632],
+    "cells_per_candidate_split": 9,
+    "largest_preleaf_level": 1563,
+    "internal_pruning_possible": true,
+    "candidate_dtype": "uint16",
+    "prefix_dtype": "uint16"
+  },
+  "label_free_admission_gate": {
+    "split": "validation target-blind pilot contexts",
+    "labels_loaded": false,
+    "max_sum_final_candidate_disagreement_rate_minimum": 0.02,
+    "max_sum_first_prune_disagreement_rate_minimum": 0.02,
+    "aggregation": "mean query-level disagreement rate over three fixed tree seeds",
+    "failure_action": "stop before locked candidate generation or any heldout label admission",
+    "success_action": "freeze pilot report, then authorize locked target-blind candidates only"
+  },
+  "locked_analysis": {
+    "labels": "one-time locked-test vault admission after all nine cells are frozen and audited",
+    "primary_metric": "user-equal heldout-group item Recall@600",
+    "primary_estimand": "true_sum_mass minus max_descendant, averaged over three fixed tree seeds",
+    "primary_condition": "branching_factor_32_beam_600",
+    "primary_inference": "paired user-cluster bootstrap percentile 95% interval",
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 16630,
+    "secondary_estimand": "reachability-aware adaptive minus better fixed arm, descriptive with paired interval",
+    "supporting_metric": "first-prune target-path survival",
+    "superiority_claim_preregistered": false,
+    "validation_behavioral_metrics_computed": false,
+    "statistical_pooling_with_other_ptd_studies": false
+  },
+  "stage_order": [
+    "prepare_train_contexts_and_sealed_vaults",
+    "fit_train_only_teacher",
+    "generate_validation_pilot_candidates",
+    "audit_validation_pilot_candidates",
+    "compute_and_freeze_label_free_disagreement_gate",
+    "generate_locked_candidates_if_gate_passes",
+    "audit_and_freeze_locked_candidates",
+    "authorize_locked_labels_once",
+    "evaluate_locked_test_once",
+    "final_aggregate_privacy_audit"
+  ],
+  "resource_cap": {
+    "backend": "local_cpu",
+    "paid_cloud_jobs": false,
+    "wall_clock_hours": 4,
+    "additional_storage_bytes": 1200000000,
+    "candidate_parallelism_max": 4
+  },
+  "execution_safety": {
+    "no_clobber": true,
+    "automatic_retry": false,
+    "correction_requires_new_output_identity": true,
+    "runtime_binding_required_before_execution": true,
+    "output_namespace": "research/ptd-reachability-aware-aggregation/runtime/amazon-musical-instruments-v4-r1",
+    "production_or_online_action_authorized": false
+  },
+  "decision_vocabulary": [
+    "label_free_gate_failed_terminal",
+    "locked_contrast_positive",
+    "locked_contrast_negative",
+    "locked_contrast_inconclusive",
+    "evidence_rejected"
+  ],
+  "publication": "aggregate-only evidence; no raw reviews, user/item identifiers, histories, vault rows, or candidate rows"
+}

@@ -1,0 +1,61 @@
+{
+  "protocol_version": "ptd_retention_disagreement_amazon_musical_instruments_source_v1",
+  "created_date": "2026-12-15",
+  "state": "source_download_authorized_preflight_not_yet_authorized",
+  "study_role": "fresh_external_short_paper_extension_candidate",
+  "selection_basis": "official aggregate category statistics, direct-download availability, source byte count, and structural catalog-size requirement only; no row-level source or arm outcome was read",
+  "dataset": {
+    "name": "Amazon Reviews 2023: Musical Instruments",
+    "maintainer": "McAuley Lab",
+    "official_page": "https://amazon-reviews-2023.github.io/",
+    "official_dataset_repository": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023",
+    "download_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Musical_Instruments.jsonl.gz",
+    "expected_bytes": 458632324,
+    "http_last_modified": "Fri, 17 Jan 2025 00:01:00 GMT",
+    "http_etag": "1b562c84-62bdb9b19b67d",
+    "official_aggregate_statistics": {
+      "users_rounded": 1800000,
+      "items_rounded": 213600,
+      "ratings_rounded": 3000000
+    },
+    "required_fields": ["user_id", "parent_asin", "timestamp", "verified_purchase"]
+  },
+  "structural_gate": {
+    "minimum_catalog_items_exclusive": 38400,
+    "reason": "branching factor 32 with beam 1200 requires more than 32*1200 items for a pre-leaf level to exceed the beam",
+    "official_rounded_item_count_passes_screen": true,
+    "must_be_rechecked_after_train_only_filter": true
+  },
+  "source_isolation": {
+    "category_unused_by_prior_ptd_studies": true,
+    "fourth_study_category": "Industrial and Scientific",
+    "same_amazon_reviews_2023_corpus_family": true,
+    "statistical_pooling_with_other_ptd_studies": false
+  },
+  "use_boundary": {
+    "formal_license_supplied_by_maintainer": false,
+    "maintainer_license_discussion": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/discussions/1",
+    "authorized_interpretation": "local_noncommercial_research_only_with_attribution",
+    "raw_redistribution": false,
+    "row_level_publication": false,
+    "commercial_or_production_use": false,
+    "license_ambiguity_must_be_disclosed": true
+  },
+  "resource_cap": {
+    "maximum_download_bytes": 500000000,
+    "paid_cloud_jobs": false,
+    "local_cpu_only_for_source_stage": true
+  },
+  "authorization": {
+    "authorized_now": ["exact_url_download_once", "byte_count_check", "sha256_calculation"],
+    "schema_or_population_preflight_authorized": false,
+    "model_fit_authorized": false,
+    "candidate_generation_authorized": false,
+    "behavioral_labels_authorized": false,
+    "validation_or_locked_test_authorized": false,
+    "production_authorized": false,
+    "output_namespace": "research/ptd-reachability-aware-aggregation/data/amazon-musical-instruments-v1/source-v1"
+  },
+  "retry_policy": "preserve partial or failed acquisition; a replacement download requires a fresh output identity",
+  "publication": "source URL, aggregate receipt, and SHA only; no raw rows or identifiers"
+}

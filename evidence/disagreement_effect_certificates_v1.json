@@ -1,0 +1,52 @@
+{
+  "behavioral_labels_or_metrics_loaded_for_certificate": false,
+  "certificates": {
+    "amazon_musical_instruments_target_blind_pilot": {
+      "bounded_metric_effect_upper": 1.0,
+      "confidence_level": 0.95,
+      "decision": "label_admission_informative_but_not_quality_assured",
+      "disagreeing_clusters": 4096,
+      "minimum_effect_of_interest": 0.005,
+      "observed_disagreement_rate": 1.0,
+      "one_sided_upper_disagreement_probability": 1.0,
+      "total_clusters": 4096
+    },
+    "online_retail_locked_test": {
+      "bounded_metric_effect_upper": 0.0011130352365503748,
+      "confidence_level": 0.95,
+      "decision": "stop_before_label_admission",
+      "disagreeing_clusters": 0,
+      "minimum_effect_of_interest": 0.005,
+      "observed_disagreement_rate": 0.0,
+      "one_sided_upper_disagreement_probability": 0.0011130352365503748,
+      "total_clusters": 2690
+    },
+    "online_retail_validation": {
+      "bounded_metric_effect_upper": 0.0015280463916598208,
+      "confidence_level": 0.95,
+      "decision": "stop_before_label_admission",
+      "disagreeing_clusters": 0,
+      "minimum_effect_of_interest": 0.005,
+      "observed_disagreement_rate": 0.0,
+      "one_sided_upper_disagreement_probability": 0.0015280463916598208,
+      "total_clusters": 1959
+    }
+  },
+  "claim_boundary": "posthoc diagnostic; does not alter either locked decision and does not guarantee effect direction or quality",
+  "confidence_level": 0.95,
+  "confidence_method": "exact_one_sided_clopper_pearson",
+  "confirmatory_result_changed": false,
+  "inputs_sha256": {
+    "amazon_execution_protocol": "24a210a16e4eec63fe01c93e7cfb6cfd932918d02169bd4d9db772dfea623116",
+    "amazon_label_free_gate": "8a929081dedd97b6eb46c23ebb32de5f8ef397f805b6048cdf66f04053567bfe",
+    "amendment": "48a8567037c055d7092594ac1d1177db100bdebe70d11d41206bb9e8d2fc17ff",
+    "online_retail_label_free_disagreement": "b165e1509fb7ba8c45384002383142b28f550e628deda3fd119dfc9ee29aa149",
+    "online_retail_population": "409f218b8487a7aee1b51ac4bfec7fddff34c6cd218fc32e23ab979cf83d6f83",
+    "reference_implementation": "a54cef08d0469bbd07c7c17843092ef71d7a323a7357efa1a21fa10688365ba8"
+  },
+  "minimum_effect_of_interest": 0.005,
+  "production_authorization": false,
+  "schema_version": "ptd_disagreement_effect_certificates_v1",
+  "state": "posthoc_label_free_finite_sample_certificates_complete",
+  "statistical_unit": "independent_customer_or_user_cluster; Amazon pilot is used only as the all-disagreeing admission contrast"
+}

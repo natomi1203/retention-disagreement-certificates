@@ -1,0 +1,31 @@
+{
+  "amendment_version": "ptd_retention_disagreement_layerwise_v3",
+  "created_date": "2026-12-15",
+  "state": "frozen_label_blind_layerwise_diagnostic_before_execution",
+  "parent_contract": "retention_disagreement_extension_v1.json",
+  "timing": "created after aggregate first-prune/final disagreement and synthetic phase results, before layerwise execution",
+  "evidence_class": "posthoc_mechanism_diagnostic_not_confirmatory_behavioral_evidence",
+  "inputs": [
+    "existing target-blind validation contexts",
+    "existing target-blind locked-test contexts",
+    "frozen train-only co-purchase teacher",
+    "frozen tree seeds and search geometry"
+  ],
+  "behavioral_labels_permitted": false,
+  "registered_grid": {
+    "splits": ["validation", "locked_test"],
+    "branching_factors": [8, 32],
+    "beam_widths": [600, 1200],
+    "seeds": [16630, 16631, 16632]
+  },
+  "reported_by_tree_depth": [
+    "max_sum_retained_set_disagreement_rate",
+    "mean_max_sum_retained_set_jaccard",
+    "mean_levelwide_max_sum_rank_correlation",
+    "mean_max_relative_beam_boundary_margin",
+    "mean_sum_relative_beam_boundary_margin"
+  ],
+  "final_candidate_check": "must reproduce zero max-sum final-candidate disagreement in the existing audit",
+  "claim_boundary": "descriptive explanation only; no beam selection, label inference, gate tuning, or confirmatory claim change",
+  "production_authorization": false
+}

@@ -1,0 +1,52 @@
+{
+  "amendment_sha256": "45e0c4606b6b66dd4f56b97f89455919f50008d0c987d4de8089abe0984e91fe",
+  "behavioral_labels_accessed": false,
+  "behavioral_metrics_computed": false,
+  "confirmatory_result_changed": false,
+  "implementation_sha256": "a202c80fdff5a5e0a8021aa2e8428374b060e5e824b254afa253263c8f99166d",
+  "input_sha256": {
+    "contexts_manifest_sha256": "a9e05b7501eb900db5e913eab06ff90c5a56d163dd0b0510c48883f7fe275730",
+    "popularity_sha256": "cc2dd55e5de35e084fe81049828745b458477a6675c00d1d34a4d78d843c76a0",
+    "target_blind_contexts_sha256": "46b235ac1a82f57e3059687455f3d100ee576bc1a3e24a9ea1dfb43d9ccade38",
+    "transitions_sha256": "73fc21498ccf72b5c47b1cde08516cddf8ea402324c2f85c37dc50fed881bd2c"
+  },
+  "method": "train_only_svd_recursive_balanced_projection",
+  "production_authorization": false,
+  "records": [
+    {
+      "candidate_disagreement_contexts": 4096,
+      "candidate_disagreement_rate": 1.0,
+      "contexts": 4096,
+      "first_prune_disagreement_contexts": 4096,
+      "first_prune_disagreement_rate": 1.0,
+      "mean_candidate_jaccard": 0.7459038349820042,
+      "mean_first_prune_jaccard": 0.587584948970927,
+      "seed": 16630,
+      "tree_sha256": "2a455a11c2b9fd515e48c181df766f2a0fc750d3307f9b97ced575a3f33bffd6"
+    },
+    {
+      "candidate_disagreement_contexts": 4096,
+      "candidate_disagreement_rate": 1.0,
+      "contexts": 4096,
+      "first_prune_disagreement_contexts": 4096,
+      "first_prune_disagreement_rate": 1.0,
+      "mean_candidate_jaccard": 0.7497151766258835,
+      "mean_first_prune_jaccard": 0.5821626751025978,
+      "seed": 16631,
+      "tree_sha256": "4ad3fac739de9445f39c5ba5db62ab237cdfe33d0d486e819a87a7b9d3eca110"
+    },
+    {
+      "candidate_disagreement_contexts": 4096,
+      "candidate_disagreement_rate": 1.0,
+      "contexts": 4096,
+      "first_prune_disagreement_contexts": 4096,
+      "first_prune_disagreement_rate": 1.0,
+      "mean_candidate_jaccard": 0.7907253178915875,
+      "mean_first_prune_jaccard": 0.5742406580124646,
+      "seed": 16632,
+      "tree_sha256": "566813a36895d4b4c7e8d255fd9b3f485d1d29e095156423628458bbdc6789a9"
+    }
+  ],
+  "schema_version": "ptd_train_only_learned_ordering_audit_v1",
+  "state": "posthoc_target_blind_learned_ordering_audit_complete"
+}

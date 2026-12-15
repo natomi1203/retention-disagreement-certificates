@@ -1,0 +1,44 @@
+{
+  "beam_catalog_fractions": {
+    "1200": 0.2926829268292683,
+    "600": 0.14634146341463414
+  },
+  "behavioral_labels_loaded": false,
+  "bounded_candidate_metric_contrast_upper_bound": 0.0,
+  "candidate_disagreement_comparisons": 0,
+  "candidate_rows_published": false,
+  "catalog_items": 4100,
+  "confirmatory_result_changed": false,
+  "contract_sha256": "885d5854523f70627b6950026048a97a1464802a40b675889402e6c08d8f6cc1",
+  "dataset": "UCI Online Retail II",
+  "evidence_class": "posthoc_mechanism_diagnostic_not_confirmatory_behavioral_evidence",
+  "first_prune_disagreement_comparisons": 0,
+  "production_authorization": false,
+  "schema_version": "ptd_retention_disagreement_real_audit_v1",
+  "splits": {
+    "locked_test": {
+      "candidate_disagreement_comparisons": 0,
+      "candidate_disagreement_rate": 0.0,
+      "condition_seed_comparisons": 12,
+      "first_prune_disagreement_comparisons": 0,
+      "first_prune_disagreement_rate": 0.0,
+      "mean_adaptive_alpha_at_first_prune": 0.9524967016727187,
+      "queries_per_trace": 7247,
+      "split": "locked_test",
+      "trace_manifest_sha256": "1fff46157f495abe0ad2596cd23b36690446550b7477bd2cfee47f706e8b4dd1"
+    },
+    "validation": {
+      "candidate_disagreement_comparisons": 0,
+      "candidate_disagreement_rate": 0.0,
+      "condition_seed_comparisons": 12,
+      "first_prune_disagreement_comparisons": 0,
+      "first_prune_disagreement_rate": 0.0,
+      "mean_adaptive_alpha_at_first_prune": 0.9524966115346017,
+      "queries_per_trace": 4761,
+      "split": "validation",
+      "trace_manifest_sha256": "0a564c62a2f1f4ffb9dfd28f2a69ed601107959d4abde5940236092256fed5e0"
+    }
+  },
+  "state": "posthoc_label_blind_real_retention_audit_complete",
+  "total_condition_seed_comparisons": 24
+}

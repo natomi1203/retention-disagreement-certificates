@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or discuss this work, please cite it as below."
+type: article
+title: "Before Opening Labels: Finite-Sample Retention-Disagreement Certificates for Tree Retrieval"
+authors:
+  - family-names: Tomita
+    given-names: Naoyuki
+date-released: 2026-12-15
+version: 1.0.0
+abstract: "A finite-sample label-admission certificate for determining whether frozen tree-retrieval aggregation rules can produce a practically relevant candidate-set contrast before behavioral labels are opened."
+keywords:
+  - recommender systems
+  - information retrieval
+  - candidate generation
+  - tree retrieval
+  - finite beam search
+  - offline evaluation
+repository-code: "https://github.com/natomi1203/retention-disagreement-certificates"
+url: "https://github.com/natomi1203/retention-disagreement-certificates/blob/main/paper/paper.pdf"

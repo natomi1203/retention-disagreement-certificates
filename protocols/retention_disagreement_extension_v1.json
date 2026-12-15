@@ -1,0 +1,51 @@
+{
+  "protocol_version": "ptd_retention_disagreement_extension_v1",
+  "created_date": "2026-12-15",
+  "state": "frozen_posthoc_label_blind_diagnostic_before_execution",
+  "parent_study_state": "completed_confirmatory_null_result",
+  "motivation": "All registered Online Retail II arms were retention-equivalent, so the adaptive trade-off could not be behaviorally identified. This extension formalizes and measures retention disagreement without reopening or reusing labels.",
+  "evidence_class": "posthoc_mechanism_diagnostic_not_confirmatory_behavioral_evidence",
+  "theory": {
+    "bounded_metric_claim": "For any candidate-set metric in [0,1], the absolute expected arm contrast is no greater than the probability that the candidate sets differ.",
+    "recall_claim": "For one query, absolute Recall difference is no greater than min(1, symmetric_difference_size / label_count).",
+    "causal_claim": false
+  },
+  "real_data_audit": {
+    "dataset": "UCI Online Retail II",
+    "inputs": "existing target-blind candidate and first-prune bitset manifests only",
+    "splits": ["validation", "locked_test"],
+    "conditions": ["b8_w600", "b8_w1200", "b32_w600", "b32_w1200"],
+    "seeds": [16630, 16631, 16632],
+    "arms": ["max_descendant", "true_sum_mass", "reachability_aware_rank_mixture"],
+    "labels_permitted": false,
+    "candidate_rows_permitted_in_public_output": false
+  },
+  "synthetic_phase_diagram": {
+    "frontier_nodes": 1024,
+    "beam_fractions": [0.05, 0.15, 0.3, 0.5],
+    "descendants_per_node": [8, 32],
+    "score_geometries": ["aligned", "mixed", "decoupled"],
+    "tail_shapes": ["light", "heavy"],
+    "seeds": [16630, 16631, 16632],
+    "replicate_cells": 144,
+    "aggregate_cells": 48,
+    "registered_gate_unchanged": true,
+    "behavioral_labels_used": false
+  },
+  "reported_measures": [
+    "max_sum_jaccard",
+    "max_sum_symmetric_difference_fraction",
+    "adaptive_max_jaccard",
+    "adaptive_sum_jaccard",
+    "max_sum_rank_correlation",
+    "adaptive_alpha"
+  ],
+  "claim_boundary": [
+    "The confirmatory null result is unchanged.",
+    "The phase diagram demonstrates score-geometry regimes, not behavioral effectiveness.",
+    "No narrower-beam Recall, target-path outcome, gate tuning, or locked-test reanalysis is authorized.",
+    "Any new public dataset evaluation requires a separate preregistration and fresh outcome-unread evidence boundary."
+  ],
+  "publication": "aggregate_only_no_raw_events_identifiers_candidate_rows_local_paths_or_credentials",
+  "production_authorization": false
+}

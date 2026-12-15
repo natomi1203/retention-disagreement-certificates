@@ -1,0 +1,52 @@
+{
+  "binding_version": "ptd_retention_disagreement_amazon_musical_instruments_source_v2",
+  "created_date": "2026-12-15",
+  "state": "source_bound_preflight_only_arm_results_unread",
+  "selection_contract": {
+    "path": "amazon_musical_instruments_source_selection_v1.json",
+    "sha256": "ef41b40b455f3380e4422e06cf2aec48194f3823143d88d87fc5ed56a0dad8c9",
+    "source_revision": "d9fd2e2d67526ed061aa8e328c48f6c44acfdf39"
+  },
+  "source": {
+    "download_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Musical_Instruments.jsonl.gz",
+    "bytes": 458632324,
+    "sha256": "0e7bf61672d2a984b153d6999ac7321fb4b29642f05c04496f54507437bbbfee",
+    "http_last_modified": "Fri, 17 Jan 2025 00:01:00 GMT",
+    "http_etag": "1b562c84-62bdb9b19b67d",
+    "compression": "gzip",
+    "format": "JSON Lines"
+  },
+  "event_semantics": {
+    "eligible_event": "verified_purchase_review",
+    "eligible_when": "verified_purchase is exactly true and user_id, parent_asin, and timestamp are valid",
+    "timestamp_interpretation": "review timestamp orders interactions; it is not asserted to equal purchase time",
+    "item_identity": "parent_asin",
+    "duplicate_policy": "remove exact user_id-parent_asin-timestamp duplicates",
+    "same_timestamp_policy": "same-user events at one timestamp form one simultaneous group",
+    "minimum_strict_timestamps_for_future_execution": 8
+  },
+  "preflight_gate": {
+    "minimum_users_with_eight_strict_timestamps": 10000,
+    "minimum_unique_verified_items": 50000,
+    "allowed_outputs": [
+      "aggregate schema and source receipt",
+      "aggregate row, user, item, duplicate, and timestamp counts",
+      "ignored local compact verified-event parquet and its digest"
+    ],
+    "failure_action": "terminal stop for this source identity without model fit"
+  },
+  "authorization": {
+    "schema_and_population_preflight": true,
+    "compact_local_derivation": true,
+    "model_fit": false,
+    "candidate_generation": false,
+    "arm_disagreement": false,
+    "behavioral_label_admission": false,
+    "validation_or_locked_test_metrics": false,
+    "production": false,
+    "output_namespace": "research/ptd-reachability-aware-aggregation/data/amazon-musical-instruments-v1/preflight-v1"
+  },
+  "no_clobber": true,
+  "raw_redistribution": false,
+  "row_level_publication": false
+}

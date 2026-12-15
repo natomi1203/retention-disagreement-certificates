@@ -1,0 +1,204 @@
+{
+  "protocol_version": "ptd_taobao_learned_event_narrow_beam_factorial_v7",
+  "state": "frozen_after_v6_target_blind_gate_failure_before_any_cohort_label_access",
+  "parent_target_blind_protocol_sha256": "6faa81ecb471b5bae8fb52899c46bbcff66cf11a6491918203b74d1115b897ad",
+  "failed_protocol_history": [
+    "b4603bcbc94440c6b86b82f39dca2041c8cda1c70de8a5ca4794daa8a8214949",
+    "7aea07c750724c9b7bbe7d81d9ac8eadd7c73a6aa487d58329968bf40f6cfb45",
+    "010f6dfca9e5600adc141387d3d5e2117666532393565b1e9cb804e86ceef7d5",
+    "5442ada22a8b1539b630a5e75fdf0a9844020bfd99014715b2d4ee2d9ab06c98"
+  ],
+  "correction_scope": "V6 used fresh row groups 192-319 and a 50,000-item depth-four tree. Its complete target-blind candidate matrix failed the preregistered learned-tree admission gate with validation disagreement rates 0.55%, 1.25%, and 0.37%; therefore no V6 validation or locked target item was opened. V7 retains the same unopened population, model, seeds, trees, arms, and 2% gate but freezes beam and return size 200. The narrower geometry is selected solely to increase finite-beam pressure after the label-free V6 gate failure. No behavioral direction, target identity, metric value, interval, or p-value from this cohort has been observed.",
+  "v6_target_blind_screen": {
+    "protocol_sha256": "6faa81ecb471b5bae8fb52899c46bbcff66cf11a6491918203b74d1115b897ad",
+    "candidate_manifest_sha256": "ff74c680fa1fd0367291244207cd6966612b31d9f61ae4a966558e46e45c8c10",
+    "learned_tree_validation_candidate_disagreement_by_seed": {
+      "16630": 0.005505218488358757,
+      "16631": 0.01250143365064801,
+      "16632": 0.003670145658905838
+    },
+    "gate_threshold": 0.02,
+    "gate_passed": false,
+    "validation_or_locked_target_items_accessed": false,
+    "behavioral_metrics_computed": false,
+    "evidence_use_in_v7": "target-blind beam geometry design only"
+  },
+  "completed_v5_boundary_screen": {
+    "protocol_sha256": "25252cecd3220bd567d336021bb0fea4cae7158b2661ae7feff571e000717e34",
+    "result_sha256": "e6818ba8510b14755520c675e330b48b7fe3d4b8be669d100e2e1639bc53e4be",
+    "row_groups": [64, 191],
+    "learned_tree_candidate_disagreement_rate_all_seeds": 0.0,
+    "catalog_items": 20000,
+    "tree_depth": 3,
+    "first_prune_frontier_nodes": 625,
+    "geometry_selection_uses_behavioral_metrics": false,
+    "evidence_use_in_v6": "target-blind geometry design only; no row, user, model, estimate, interval, p-value, or label is reused"
+  },
+  "pilot_screen": {
+    "evidence_use": "sample-size planning only; excluded from every model, tree, arm, estimate, interval, and test",
+    "row_groups": [0, 63],
+    "row_group_count": 64,
+    "training_examples": 19689,
+    "validation_clusters": 2922,
+    "locked_clusters": 6559,
+    "validation_clusters_per_row_group": 45.65625,
+    "planned_confirmatory_row_groups": 128,
+    "selection_rule": "ceil(5000 / 45.65625) = 110 groups; freeze 128 disjoint groups for conservative attrition margin",
+    "arm_candidates_or_metrics_computed": false
+  },
+  "scientific_question": "On an event-aligned commerce dataset with observed purchase events, does true-sum mass change Recall@200 relative to max-descendant under a learned sequential teacher when a narrow finite beam passes a target-blind informativeness gate, and does that contrast depend on whether the hierarchy is learned from the same item embeddings?",
+  "evidence_class": "fresh_independent_event_aligned_locked_evaluation",
+  "authorized_scope": "local offline preparation, model fitting, candidate generation, target-blind audit, once-only aggregate validation and locked evaluation, and manuscript reporting",
+  "explicitly_unauthorized": [
+    "production rollout",
+    "online experiment",
+    "client or company data access",
+    "changing the cohort, model, tree, beam, metric, seed, or inference after source or outcome access",
+    "publishing raw events, identifiers, histories, candidates, or label vaults"
+  ],
+  "source": {
+    "dataset": "Taobao UserBehavior",
+    "official_page": "https://tianchi.aliyun.com/dataset/649",
+    "mirror": "valeriol29/TaobaoRec",
+    "revision": "0da94462437aefdb020342a7c5ab19c72a267a9d",
+    "url": "https://huggingface.co/datasets/valeriol29/TaobaoRec/resolve/0da94462437aefdb020342a7c5ab19c72a267a9d/user_behavior.parquet",
+    "bytes": 1873655640,
+    "linked_sha256": "541ff3752ca7d03d71dcf57b164a5c1222e0457abff69afdf95c35ae48e2cb9e",
+    "rows": 100150807,
+    "row_groups": 816,
+    "row_group_start": 192,
+    "row_group_end_exclusive": 320,
+    "cohort_selection": "128 physical row groups disjoint from both the sample-size pilot and completed v5 boundary screen; drop the first and last user IDs because the slice can truncate them; selection uses storage order and identifiers only",
+    "license_and_terms": "The mirror declares that use is governed by the linked Tianchi page; no machine-readable explicit license was supplied. This execution is local noncommercial research and redistributes no source rows."
+  },
+  "population": {
+    "timezone": "Asia/Shanghai",
+    "window_start_epoch": 1511539200,
+    "train_end_epoch": 1512057600,
+    "validation_end_epoch": 1512144000,
+    "locked_end_epoch": 1512316800,
+    "split_rule": "train 2017-11-25 through 2017-11-30, validation 2017-12-01, locked 2017-12-02 through 2017-12-03, all half-open in Asia/Shanghai",
+    "catalog_size": 50000,
+    "catalog_rule": "top 50,000 items by all train-window event frequency, descending count then ascending item ID; the size is frozen to create a depth-four tree with identifiable internal pruning",
+    "minimum_history": 5,
+    "max_history": 20,
+    "history_boundary": "strictly earlier event timestamps only",
+    "query_rule": "latest eligible purchase timestamp per user and split; all catalog purchase items at that timestamp form the target set",
+    "maximum_training_examples": 250000,
+    "minimum_training_examples": 10000,
+    "minimum_clusters_per_evaluation_split": 5000,
+    "repeated_entity_policy": "one query per user in each evaluation split; user is the resampling cluster",
+    "target_isolation": "query key and history are materialized separately from target item vaults"
+  },
+  "model": {
+    "name": "purchase-supervised recency-weighted sequential two-tower BPR",
+    "seeds": [16630, 16631, 16632],
+    "embedding_dimension": 32,
+    "epochs": 3,
+    "batch_size": 256,
+    "negatives_per_positive": 16,
+    "negative_sampling": "train catalog frequency plus one, raised to 0.75",
+    "learning_rate": 0.05,
+    "l2": 0.00001,
+    "recency_decay": 0.85,
+    "temperature": 0.2,
+    "training_labels": "train-window purchase items only",
+    "validation_or_locked_labels_forbidden": true
+  },
+  "retrieval": {
+    "tree_types": ["hash_balanced", "learned_embedding"],
+    "learned_tree_rule": "recursive deterministic balanced projections over the fitted candidate-item embeddings",
+    "arms": ["max_descendant", "true_sum_mass"],
+    "branching_factor": 32,
+    "beam_width": 200,
+    "return_k": 200,
+    "score_batch_size": 32,
+    "expected_cells_per_split": 12,
+    "expected_total_cells": 24,
+    "candidate_invariants": "exact query identity; 200 unique in-range candidates; complete 200-node first-prune prefix set; no target access"
+  },
+  "label_admission_gate": {
+    "split": "validation",
+    "tree_type": "learned_embedding",
+    "metric": "final candidate-set disagreement between max-descendant and true-sum-mass",
+    "minimum_rate_per_seed": 0.02,
+    "all_three_seeds_must_pass": true,
+    "behavioral_labels_used": false,
+    "failure_state": "structurally_under_informative_no_labels_opened"
+  },
+  "analysis": {
+    "primary_split": "locked",
+    "primary_estimand": "user-equal true-sum-minus-max Recall@200 averaged over three seeds under learned_embedding tree",
+    "primary_direction": "two-sided; classify positive, negative, or inconclusive from the paired 95% interval",
+    "secondary_holm_family": [
+      "hash_tree_recall",
+      "tree_by_aggregation_recall_interaction",
+      "learned_tree_path_survival",
+      "hash_tree_path_survival"
+    ],
+    "mechanism_interpretation": "tree-by-aggregation interaction and path survival are controlled descriptive mechanism evidence, not causal mediation",
+    "resampling_unit": "user cluster",
+    "resampling_repetitions": 10000,
+    "resampling_seed": 16630,
+    "interval": "paired percentile cluster bootstrap",
+    "test": "paired Monte Carlo sign-flip test",
+    "multiplicity": "Holm over the four frozen secondary locked contrasts; primary is a single standalone contrast",
+    "maximum_primary_ci_half_width": 0.005,
+    "null_negative_missing_policy": "preserve and report without retuning or replacement"
+  },
+  "execution": {
+    "backend": "local CPU NumPy/Pandas/PyArrow",
+    "stage_graph": [
+      "prepare_target_isolated_cohort",
+      "fit_three_train_only_models",
+      "generate_twenty_four_target_blind_cells",
+      "independent_candidate_audit",
+      "once_only_label_authorization",
+      "aggregate_validation_and_locked_evaluation",
+      "public_result_verification"
+    ],
+    "source_cache_path": "research/ptd-reachability-aware-aggregation/runtime/taobao-learned-event-v3/source/user_behavior.parquet",
+    "prepared_output_directory": "research/ptd-reachability-aware-aggregation/runtime/taobao-learned-event-v7/prepared",
+    "model_output_directory": "research/ptd-reachability-aware-aggregation/runtime/taobao-learned-event-v7/models",
+    "candidate_output_directory": "research/ptd-reachability-aware-aggregation/runtime/taobao-learned-event-v7/candidates",
+    "candidate_audit_output": "research/ptd-reachability-aware-aggregation/runtime/taobao-learned-event-v7/candidate-audit.json",
+    "authorization_output": "research/ptd-reachability-aware-aggregation/runtime/taobao-learned-event-v7/label-authorization.json",
+    "aggregate_result_output": "research/ptd-reachability-aware-aggregation/evidence/taobao_learned_narrow_beam_result_v3.json",
+    "no_clobber": true,
+    "checkpoint_policy": "completed upstream stages may be reused only when every manifest and artifact digest matches",
+    "retry_policy": "a failed or changed-evidence run requires a new protocol and output namespace"
+  },
+  "resource_caps": {
+    "accelerator_hours": 0,
+    "local_wall_hours": 12,
+    "new_runtime_storage_gib": 4,
+    "network_download_gib": 2,
+    "fail_closed_on_cap": true
+  },
+  "implementation": {
+    "python": "3.12",
+    "numpy": "2.3.1",
+    "pandas": "2.3.0",
+    "pyarrow": "23.0.1",
+    "fsspec": "2026.2.0",
+    "files": {
+      "reference/learned_sequential.py": "1167deef0ca8d008835b1e9388d6f3091c7196e158d05cda40e0fbea01aafac0",
+      "reference/taobao_event_study.py": "4cbe783c362e3ab00882daddcef9c1785a8f7d0fc01a95724aae117a0682e7b7",
+      "reference/learned_ordering.py": "73bd7f9a805adb366d8b39d0b373180546237b7e41740a4238e7d5107672eb17",
+      "reference/tree_retrieval.py": "01b81509fd8aef61ffdc3f6ea95dae576078054bb1738ff541b9d117d2ecd7f1",
+      "scripts/prepare_taobao_event_study.py": "6650ad983f365dda60eb0be03971305d9965ab756fa004d8c4967c2158691a77",
+      "scripts/train_taobao_learned_models.py": "f56c200570a60b779ce1e3aff200a440a4701427c926196ee9fc595e7632d930",
+      "scripts/generate_taobao_candidates.py": "924cb3f77801ba152dcc8bcb219a40b922a4f63bbd46e8808b3cfd83ec8a74be",
+      "scripts/audit_taobao_candidates.py": "ae47c4d83bce01ab41f7c93fa26939169d8aa49d703a0ba641c1a210849ef4e2",
+      "scripts/authorize_taobao_labels.py": "97fe41a6f8fb4f8bd9cf8abff1f84d2fb0e345af9cadbce976bc0fc801504312",
+      "scripts/evaluate_taobao_locked.py": "603f2de3f960a9354f9c3d467096cfaf268daf94f8599b459c06f1212af8077e"
+    }
+  },
+  "terminal_conditions": {
+    "collection_complete": "all 24 candidate cells and first-prune traces pass independent digest, shape, range, and uniqueness audit",
+    "label_ready": "one-time authorization exists only after collection completion",
+    "statistically_sufficient": "locked clusters meet the minimum and primary CI half-width is at most 0.005",
+    "decision_eligible": "valid aggregate result preserves any null or negative outcome and passes the public verifier"
+  },
+  "production_authorization": false
+}

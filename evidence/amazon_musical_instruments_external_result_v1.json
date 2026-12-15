@@ -1,0 +1,187 @@
+{
+  "artifact_sha256": {
+    "locked_audit": "08a96a775ca5eefed3aa9d0f85463d05dc7a2598eea9548b8395936de8dd735f",
+    "locked_authorization": "62100e3aa0e7bd6f859e92ff5c574584858f553da627e4f30772ff34e0659214",
+    "locked_freeze": "d44819277bd37c59cdf97e803982a48a67bbb51f88285cb93fd05cd5a1e4c4af",
+    "locked_manifest": "9d140b4dbc9ea0eccebf716a5104ff2b4a8a09e4ebc67a3dde0e26d7e6feff21",
+    "locked_result": "e21902174b669c74846916e1a28986aa2111a1baa436d4ccdc0fa97ef0b7bead",
+    "pilot_audit": "c47b8a56de72824f1cad4a2952f4dec814032cf7797bf5badae2c224f99f0f06",
+    "pilot_freeze": "67d8ed2d98b207542c7a846951412317c06906491267368392e0ef70d98e429f",
+    "pilot_gate": "8a929081dedd97b6eb46c23ebb32de5f8ef397f805b6048cdf66f04053567bfe",
+    "pilot_manifest": "8b8f9e87ef3bc8fd871bff5ea3cd7b34f0790c48025ddedafce6aae822dc8501",
+    "population_screen": "fce1953afcd16f2d0011e1ac8336ca00c89fb14e5207eb5ca97259da0184eafc",
+    "preparation_receipt": "5e9825f67019e33bb0f2dc51ed019266c02a9ea53181e5eb101671bf902b42e5",
+    "protocol": "24a210a16e4eec63fe01c93e7cfb6cfd932918d02169bd4d9db772dfea623116",
+    "source_preflight": "03e55ef2127a7ff873ea4534583af210ce5b12911a0c22fa69505d85e0742c93",
+    "teacher_manifest": "66698151484053b75e022cd166e27caa8453ae3c32a6ccbd14bc257801560626"
+  },
+  "dataset": "Amazon Reviews 2023: Musical Instruments",
+  "label_free_admission_gate": {
+    "mean_candidate_disagreement_rate": 1.0,
+    "mean_first_prune_disagreement_rate": 1.0,
+    "passed": true,
+    "thresholds": {
+      "candidate": 0.02,
+      "first_prune": 0.02
+    }
+  },
+  "locked_result": {
+    "arm_first_prune_path_survival": {
+      "max_descendant": 0.5590375739687775,
+      "reachability_aware_rank_mixture": 0.548902585471013,
+      "true_sum_mass": 0.5463417104330338
+    },
+    "arm_recall_at_600": {
+      "max_descendant": 0.2693186914941331,
+      "reachability_aware_rank_mixture": 0.2388052143466875,
+      "true_sum_mass": 0.23660604482254724
+    },
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 16630,
+    "clusters": 23039,
+    "condition": {
+      "beam_width": 600,
+      "branching_factor": 32,
+      "return_k": 600
+    },
+    "decision": "locked_contrast_negative",
+    "labels": 23040,
+    "primary_true_sum_minus_max_recall": {
+      "ci95": [
+        -0.03550501323842181,
+        -0.029920280104749924
+      ],
+      "clusters": 23039,
+      "estimate": -0.03271264667158587
+    },
+    "secondary_adaptive_minus_max_recall": {
+      "ci95": [
+        -0.03329137549372803,
+        -0.027750047021716805
+      ],
+      "clusters": 23039,
+      "estimate": -0.03051347714744564
+    },
+    "secondary_adaptive_minus_true_sum_recall": {
+      "ci95": [
+        0.001678313584212278,
+        0.0027344936846217284
+      ],
+      "clusters": 23039,
+      "estimate": 0.0021991695241402264
+    },
+    "supporting_true_sum_minus_max_path_survival": {
+      "ci95": [
+        -0.016956754488765435,
+        -0.008413270251891728
+      ],
+      "clusters": 23039,
+      "estimate": -0.012695863535743744
+    }
+  },
+  "population_and_structure": {
+    "counts": {
+      "eligible_users_before_catalog_filter": 30087,
+      "fixed_catalog_items": 50000,
+      "splits": {
+        "calibration": {
+          "eligible_query_groups": 24261,
+          "eligible_user_clusters": 24261,
+          "heldout_labels_before_catalog_filter": 30091,
+          "unique_evaluable_labels": 24265
+        },
+        "locked_test": {
+          "eligible_query_groups": 23039,
+          "eligible_user_clusters": 23039,
+          "heldout_labels_before_catalog_filter": 30088,
+          "unique_evaluable_labels": 23040
+        },
+        "validation": {
+          "eligible_query_groups": 23976,
+          "eligible_user_clusters": 23976,
+          "heldout_labels_before_catalog_filter": 30087,
+          "unique_evaluable_labels": 23976
+        }
+      },
+      "train_events": 326558,
+      "train_observed_items": 74079
+    },
+    "structural_identifiability": {
+      "conditions": [
+        {
+          "beam_width": 600,
+          "branching_factor": 8,
+          "internal_pruning_possible": true,
+          "largest_preleaf_level": 6250,
+          "nodes_by_depth": [
+            2,
+            13,
+            98,
+            782,
+            6250,
+            50000
+          ],
+          "tree_depth": 6
+        },
+        {
+          "beam_width": 1200,
+          "branching_factor": 8,
+          "internal_pruning_possible": true,
+          "largest_preleaf_level": 6250,
+          "nodes_by_depth": [
+            2,
+            13,
+            98,
+            782,
+            6250,
+            50000
+          ],
+          "tree_depth": 6
+        },
+        {
+          "beam_width": 600,
+          "branching_factor": 32,
+          "internal_pruning_possible": true,
+          "largest_preleaf_level": 1563,
+          "nodes_by_depth": [
+            2,
+            49,
+            1563,
+            50000
+          ],
+          "tree_depth": 4
+        },
+        {
+          "beam_width": 1200,
+          "branching_factor": 32,
+          "internal_pruning_possible": true,
+          "largest_preleaf_level": 1563,
+          "nodes_by_depth": [
+            2,
+            49,
+            1563,
+            50000
+          ],
+          "tree_depth": 4
+        }
+      ],
+      "passed": true
+    }
+  },
+  "privacy": "aggregate_only_no_user_item_query_history_vault_candidate_or_local_path",
+  "production_authorization": false,
+  "raw_rows_or_candidate_rows_published": false,
+  "schema_version": "ptd_musical_instruments_completion_audit_v1",
+  "source_counts": {
+    "deduplicated_verified_events": 2749398,
+    "exact_duplicate_rows_removed": 31117,
+    "invalid_verified_rows": 0,
+    "source_rows": 3017439,
+    "unique_items": 201584,
+    "unique_users": 1665790,
+    "users_with_at_least_eight_strict_timestamps": 30087,
+    "valid_verified_rows_before_deduplication": 2780515
+  },
+  "state": "fresh_external_locked_study_complete",
+  "validation_labels_accessed": false
+}
