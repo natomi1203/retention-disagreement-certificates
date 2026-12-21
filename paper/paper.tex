@@ -1,13 +1,28 @@
+\DocumentMetadata{
+  lang = en-US,
+  pdfversion = 2.0,
+  pdfstandard = ua-2,
+  tagging = on
+}
 \documentclass[10pt,twocolumn]{extarticle}
 \usepackage[margin=0.62in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
-\usepackage{balance}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{enumitem}
+\tagpdfsetup{
+  math/mathml/luamml/load = true,
+  table/header-rows = {1}
+}
+\hypersetup{
+  pdftitle={Before Opening Labels: Finite-Sample Retention-Disagreement Certificates for Tree Retrieval},
+  pdfauthor={Naoyuki Tomita},
+  pdfsubject={Finite-sample label-admission certificates for tree retrieval},
+  pdfkeywords={recommender systems, information retrieval, candidate generation, tree retrieval, offline evaluation}
+}
 
 \newtheorem{proposition}{Proposition}
 \setlist{nosep,leftmargin=*}
@@ -26,31 +41,21 @@ Certificates for Tree Retrieval}
 
 \begin{abstract}
 Internal aggregation rules can affect finite-beam retrieval only when they
-change retained candidates. We turn this necessary condition into a
-label-admission certificate. For any equally weighted cluster metric in
-$[0,1]$ that depends on a method only through its candidates, the absolute
-population contrast is bounded by the probability that the rules' candidate
-sets disagree. An exact one-sided binomial upper limit can therefore stop a
-comparison before labels are opened when that probability is below a frozen
-minimum effect. In a preregistered Online Retail II study, max-descendant,
-true-sum-mass, and an adaptive mixture produced no candidate disagreement
-across two branching factors, two beams, and three seeds. The resulting 95\%
-effect caps are 0.153\% in validation and 0.111\% in the locked population,
-both below the registered 0.5\% margin; every pre-leaf level fit inside the
-beam. Passing the certificate is not evidence of benefit. A separately frozen
-Amazon Musical Instruments pilot produced 100\% target-blind disagreement,
-yet true-sum reduced locked Recall@600 by 3.27 percentage points relative to
-max (95\% paired interval $[-3.55,-2.99]$). A separately frozen validation
-under train-only data-driven orderings also found a $-1.76$-point contrast
-($[-1.96,-1.56]$). Finally, an event-aligned Taobao study used observed
-purchase events, a purchase-supervised sequential model, and embedding-derived
-trees. Its beam-600 comparison failed the frozen disagreement gate. After a
-target-blind amendment fixed beam and return size at 200, validation
-disagreement reached 15.5--87.3\% across seeds. In the locked 20,148-user
-evaluation, true-sum improved first-prune target survival by 0.358 points
+change retained candidates. For any equally weighted cluster metric in
+$[0,1]$ that depends on a method only through its candidates, we bound the
+absolute contrast by the candidate-disagreement probability. Under an IID or
+exchangeable common-probability cluster model, an exact one-sided binomial
+upper limit yields a fail-closed label-admission rule. Online Retail II
+produced no disagreement across the frozen grid, giving an exact zero cap in
+both fixed cohorts; model-based 95\% sensitivity caps are 0.153\% and 0.111\%,
+below the frozen 0.5\% reference. In contrast, an Amazon
+Musical Instruments pilot produced 100\% target-blind disagreement, but
+true-sum reduced locked Recall@600 by 3.27 percentage points relative to max
+(95\% paired interval $[-3.55,-2.99]$). In an event-aligned Taobao study at
+beam 200, true-sum improved first-prune target survival by 0.358 points
 ($[0.240,0.476]$) but changed Recall@200 by only $-0.0048$ points
-($[-0.0233,0.0134]$). Disagreement is therefore an informativeness condition,
-not a guarantee of effect direction, final quality, or mechanism.
+($[-0.0233,0.0134]$). Disagreement is an informativeness condition, not a
+guarantee of effect direction, final quality, or mechanism.
 \end{abstract}
 
 \section{Introduction}
@@ -62,8 +67,10 @@ changing which nodes survive. If returned sets are identical, every metric
 that depends on a method only through those sets must tie for every possible
 label assignment.
 
-This issue appeared in a preregistered study of an outcome-blind adaptive
-mixture. All registered real-data arms returned exactly the same candidates.
+This issue appeared in a completed study of an outcome-blind adaptive mixture.
+Its private protocol chronology is not independently timestamped by the public
+release. All frozen real-data arms returned exactly
+the same candidates.
 A later depth audit found that both beams were wider than every internal tree
 level. The comparison was structurally unable to identify an aggregation
 effect. We preserve that failed positive hypothesis and ask a more useful
@@ -87,7 +94,7 @@ TDM and JTM learn tree-index retrieval and jointly optimize a hierarchy with a
 preference model~\cite{zhu2018tdm,zhu2019jtm}. RecForest uses multiple trees
 and Transformer routing to reduce sensitivity to partition boundaries
 \cite{feng2022recforest}. OTM studies training--beam-search mismatch
-\cite{zhuo2020otm}; the subsequently published DTR adds same-level competition,
+\cite{zhuo2020otm}; DTR adds same-level competition,
 loss rectification, and sampled softmax~\cite{liu2026dtr}. Learned discrete
 structures and semantic IDs broaden hierarchical retrieval beyond fixed
 trees~\cite{gao2021deep,rajput2023tiger}, while URI jointly constructs a
@@ -139,7 +146,9 @@ where scores and deterministic tie-breaking agree.
 \end{proof}
 
 \begin{proposition}[Finite-sample certificate]
-Let $x$ of $n$ independent clusters disagree and let
+Let $D_1,\ldots,D_n$ be IID Bernoulli indicators, or exchangeable indicators
+under a common disagreement probability $p_D$, for clusters sampled from a
+defined inferential population. Let $x=\sum_i D_i$ and let
 $U_{CP}(x,n;\alpha)$ be the one-sided Clopper--Pearson upper limit~\cite{clopper1934}.
 With confidence $1-\alpha$, the absolute population contrast of every bounded
 cluster-level candidate metric is at most $U_{CP}$. If a target-blind minimum
@@ -147,19 +156,30 @@ effect $\delta_{\min}$ satisfies $U_{CP}<\delta_{\min}$, label admission may sto
 For $x=0$, $U_{CP}=1-\alpha^{1/n}$.
 \end{proposition}
 
-The rule is a certificate of informativeness, not quality. A passing audit says
-only that the effect can be nonzero or practically large; it does not predict
-its sign. Repeated query rows must be collapsed to independent clusters.
+The rule is a certificate of informativeness, not quality. If the stop
+condition does not hold, labels may open, but that outcome does not predict
+effect sign. Repeated query rows must be collapsed within clusters. Exact
+binomial coverage requires the common-probability sampling model above;
+independence alone is insufficient. For a fully enumerated fixed cohort, the
+observed disagreement and deterministic metric bound are descriptive, and no
+superpopulation coverage is claimed. Figure~\ref{fig:sequence} separates the
+structural and statistical stop decisions.
 
 \begin{figure}[t]
 \centering
-\fbox{\parbox{0.94\columnwidth}{\centering
-Freeze tree, beam, scores, seeds, and $\delta_{\min}$\\$\downarrow$\\
-Reject geometry with no internal pruning\\$\downarrow$\\
-Generate target-blind candidate sets\\$\downarrow$\\
-Estimate $U_{CP}$ from cluster disagreement\\$\downarrow$\\
-$U_{CP}<\delta_{\min}$: stop \quad otherwise: labels may open}}
-\caption{Fail-closed label-admission sequence.}
+\fbox{\begin{minipage}{0.94\columnwidth}\centering
+Freeze tree, beam, scores, seeds, and $\delta_{\min}$\\
+$\downarrow$\\
+Can the beam prune an internal level?\\
+No: stop as structurally inert \quad Yes: continue $\downarrow$\\
+Generate target-blind candidate sets and estimate $U_{CP}$\\
+$\downarrow$\\
+Is $U_{CP}<\delta_{\min}$?\\
+Yes: stop before labels \quad No: labels may open
+\end{minipage}}
+\caption{Fail-closed label admission. Either a wide-beam geometry or a
+disagreement upper limit below the frozen effect threshold stops the
+comparison; continuing authorizes label access, not a positive effect claim.}
 \label{fig:sequence}
 \end{figure}
 
@@ -167,7 +187,8 @@ $U_{CP}<\delta_{\min}$: stop \quad otherwise: labels may open}}
 
 \subsection{Online Retail II}
 
-The completed study uses the CC BY 4.0 UCI Online Retail II transaction data.
+The completed study uses the CC BY 4.0 UCI Online Retail II transaction
+data~\cite{chen2012online}.
 Products must occur in retained training events. Queries contain at least five
 strictly earlier products, truncated to the last 20. A deterministic train-only
 co-purchase teacher scores a 4,100-item catalog. Products are assigned to
@@ -187,8 +208,8 @@ The extension reads target-blind candidate and first-prune bitsets, not target
 values. It audits disagreement, Jaccard, symmetric difference, rank
 correlation, and beam-boundary margins. A 144-replicate synthetic grid varies
 beam fraction, descendants, score geometry, tail shape, and seed. The
-finite-sample amendment fixes $\alpha=0.05$ and
-$\delta_{\min}=0.005$, inherited from the outcome-independent registered
+finite-sample amendment records $\alpha=0.05$ and
+$\delta_{\min}=0.005$, inherited from the outcome-independent frozen
 margin. It does not alter the completed confirmatory decision.
 As a structural robustness check, three additional balanced orderings are
 learned from a 24-dimensional SVD of train-only co-purchase transitions and
@@ -204,8 +225,11 @@ purchase timestamps. A 50,000-item train-only catalog, branching factor 32,
 beam 600, return size 600, and three seeds are fixed. A 4,096-context
 target-blind validation pilot must exceed 2\% disagreement at first prune and
 final candidates before locked candidates or labels are authorized. Validation
-labels remain sealed during the original locked study. Its primary contrast averages true-sum minus max
-Recall@600 over seeds with a 10,000-repetition paired user-cluster bootstrap.
+labels remain sealed during the original locked study. This 2\% operational
+screen is distinct from the 0.5\% bounded-effect reference used by the post hoc
+certificate; the public evidence records both roles. The primary contrast
+averages true-sum minus max Recall@600 over seeds with a 10,000-repetition
+paired user-cluster bootstrap.
 
 \subsection{Event-aligned learned factorial}
 
@@ -241,13 +265,15 @@ and 1200. First pruning occurs at leaves, where max and sum agree.
 
 \begin{table}[t]
 \centering
-\caption{Target-blind finite-sample decisions. ``Cap'' is the one-sided 95\%
-upper limit on any bounded, equally weighted cluster-metric contrast.}
+\caption{Target-blind fixed-cohort decisions. ``Model cap'' is the one-sided
+95\% upper limit under the exchangeable common-probability superpopulation
+sensitivity model. The exact bounded-metric cap is zero for either Online
+Retail II cohort because all compared candidate sets are identical.}
 \label{tab:certificate}
 \small
 \begin{tabular}{lrrrl}
 \toprule
-Population & $x$ & $n$ & Cap & Decision\\
+Cohort & $x$ & $n$ & Model cap & Decision\\
 \midrule
 Online validation & 0 & 1,959 & 0.1528\% & stop\\
 Online locked & 0 & 2,690 & 0.1113\% & stop\\
@@ -257,7 +283,9 @@ Amazon pilot & 4,096 & 4,096 & 100\% & admit\\
 \end{table}
 
 Table~\ref{tab:certificate} records retrospective decisions for Online Retail
-II: both caps are below 0.5\%. They do not undo labels already opened. The
+II. Candidate equality makes the bounded contrast exactly zero within each
+evaluated cohort. Under the stated superpopulation sensitivity model, both
+model caps are also below 0.5\%. These results do not undo labels already opened. The
 Amazon pilot leaves the full effect range open and prospectively admits its
 locked comparison.
 
@@ -301,9 +329,11 @@ adaptive $-$ max & $-0.030513$\\
 \end{tabular}
 \end{table}
 
-The identifiable comparison is informative but negative: true-sum loses 3.27
+Table~\ref{tab:amazon} shows that the identifiable comparison is informative
+but negative: true-sum loses 3.27
 Recall points. The sum-like adaptive rule inherits most of that loss. This is
-the required falsification of interpreting disagreement as a quality screen.
+the prespecified falsification check for interpreting disagreement as a
+quality screen.
 
 \subsection{Learned event-aligned result}
 
@@ -332,7 +362,8 @@ Holm-adjusted path $p$ & 0.00040\\
 \end{tabular}
 \end{table}
 
-The primary recall interval is narrow and crosses zero; its half-width is
+Table~\ref{tab:taobao} shows that the primary recall interval is narrow and
+crosses zero; its half-width is
 0.000185, below the frozen 0.005 precision gate. In contrast, first-prune
 target-path survival improves by 0.358 points. Hash trees show the same
 qualitative separation with a smaller survival gain of 0.150 points and no
@@ -344,10 +375,9 @@ identified causal mediator.
 \section{Implications and Limitations}
 
 Candidate experiments should freeze geometry, reject beams that contain every
-internal level, generate target-blind alternatives, and compare the specified
-cluster-level disagreement upper limit with a minimum effect before opening
-labels. This can avoid label access and behavioral inference for comparisons
-that are under-informative at the chosen confidence level and effect threshold.
+internal level, and generate target-blind alternatives. Use the observed
+disagreement bound for a fixed cohort; use a sampling upper limit only with a
+defensible inferential population and common-probability model.
 
 The theorem is deliberately general rather than a new learning objective.
 Online Retail II and Amazon use co-purchase teachers. Amazon uses review
@@ -359,8 +389,11 @@ two-tower objective does not instantiate a full tree-retrieval model such as
 DTR, RecForest, or URI, and its embedding-derived tree is not jointly optimized
 with beam search. The source covers a short 2017 window, and
 its mirror points to Tianchi terms rather than supplying a machine-readable
-license. The certificate assumes independent clusters and a frozen
-disagreement definition. Taobao stage timing was measured: preparation 19.8s,
+license. All empirical cohorts use deterministic eligibility, time-window,
+hash, or storage-slice rules, not probability sampling. Their candidate bounds
+are exact only within those cohorts. Clopper--Pearson values are model-based
+sensitivity analyses; bootstrap intervals and sign-flip quantities are
+conditional descriptive summaries. Taobao stage timing was measured: preparation 19.8s,
 three-model fitting 24.5s, and 24-cell candidate generation 390.3s on local
 CPU; these figures are descriptive, not hardware-normalized benchmarks.
 Offline retrieval does not identify causal purchase lift or online utility.
@@ -369,28 +402,35 @@ Offline retrieval does not identify causal purchase lift or online utility.
 
 Immutable contracts record sources, normalization, populations, geometry,
 seeds, inference, and evidence identities. Candidate bitsets have independent
-digest and population audits. The certificate has a dependency-free reference
-implementation, exact-reference tests, a source-bound aggregate report, and a
-fail-closed verifier. Public artifacts contain no raw events, identifiers,
-row-level candidates, local paths, or credentials. AI assistance was used for
-implementation, adversarial review, and editing. The author fixed the evidence
-boundaries, executed and checked the analyses, and accepts responsibility.
+digest and population audits. The public package includes a dependency-free
+reference implementation, exact and exhaustive small-model tests, a
+source-bound aggregate report, and an explicit-exception verifier that behaves
+identically under normal and optimized Python. A SHA-256 manifest binds every
+public evidence, protocol, paper, implementation, test, and verification
+artifact. The public repository does not independently timestamp private
+protocol history; the paper treats state labels as provenance, not verified
+preregistration evidence. Public
+artifacts contain no raw events, identifiers, row-level candidates, local
+paths, or credentials. AI assistance was used for implementation, adversarial
+review, and editing. The author fixed the evidence boundaries and accepts
+responsibility for the claims and stated limitations.
 
 \section{Conclusion}
 
 Candidate disagreement is a necessary condition for an aggregation effect on
-candidate-set metrics.
-The finite-sample certificate makes that fact operational: if its upper limit
-falls below a frozen minimum effect, labels need not be opened. Online Retail II
-is structurally inert and, at 95\% confidence, under-informative at the frozen
-0.5\% threshold. Amazon is
+candidate-set metrics. Under its common-probability cluster sampling
+assumptions, the finite-sample certificate makes that fact operational: if its
+upper limit falls below a frozen minimum effect, labels need not be opened. For
+a fixed cohort, candidate equality gives the same zero bound without a sampling
+model. Online Retail II is structurally inert and exactly tied; its sensitivity
+caps are also below 0.5\%. Amazon is
 identifiable yet strongly negative. Taobao adds a stricter failure mode: after
 a learned model and tree pass the disagreement gate, true-sum improves early
 target survival without improving final recall. The audit is therefore an
 informativeness gate between candidate generation and behavioral evaluation,
 never an expected-quality or mechanism guarantee.
 
-{\footnotesize
+{\scriptsize
 \bibliographystyle{plain}
 \bibliography{references}
 }

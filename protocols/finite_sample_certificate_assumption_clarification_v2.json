@@ -1,0 +1,25 @@
+{
+  "amendment_version": "ptd_retention_disagreement_finite_sample_certificate_assumption_clarification_v2",
+  "created_date": "2026-12-21",
+  "decision_changes": false,
+  "evidence_changes": false,
+  "historical_artifact_preserved": "finite_sample_certificate_amendment_v1.json",
+  "interpretation": {
+    "fixed_cohort": "For a fully enumerated fixed cohort, disagreement and its deterministic metric bound are descriptive; no sampling-based superpopulation coverage is claimed.",
+    "heterogeneous_clusters": "Independence without a common Bernoulli disagreement probability does not by itself justify exact binomial Clopper-Pearson coverage.",
+    "superpopulation": "Exact binomial coverage assumes IID cluster disagreement indicators, or exchangeability under a common Bernoulli disagreement probability, from a defined inferential population."
+  },
+  "empirical_classification": {
+    "amazon_musical_instruments": "fixed cohorts selected by deterministic eligibility, chronology, and SHA-256 rules",
+    "online_retail_ii": "fixed eligible validation and locked-test cohorts under chronological split rules",
+    "taobao_userbehavior": "fixed users from deterministic physical-row-group and time-window rules",
+    "probability_sample_used": false,
+    "reporting_consequence": "Observed candidate bounds are exact within each evaluated cohort. Clopper-Pearson values are model-based superpopulation sensitivity analyses, not design-based coverage claims. Bootstrap and sign-flip summaries are conditional descriptive resampling quantities for the fixed cohorts."
+  },
+  "purpose": "Clarify the sampling assumptions and inferential population of the historical finite-sample certificate without rewriting the frozen v1 artifact.",
+  "threshold_roles": {
+    "amazon_operational_admission_screen": 0.02,
+    "bounded_metric_effect_reference": 0.005,
+    "interpretation": "The Amazon screen controls workflow admission. The bounded-effect reference controls the post hoc certificate statement."
+  }
+}
