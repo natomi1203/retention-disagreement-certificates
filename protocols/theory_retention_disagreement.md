@@ -79,7 +79,9 @@ catalog and tree geometry before any behavioral evaluation.
 
 ## Proposition 4: a finite-sample label-admission certificate
 
-Let the independent statistical units be user or session clusters. Define
+Let user or session clusters be the statistical units. For a superpopulation
+confidence statement, assume the cluster disagreement indicators are IID, or
+exchangeable under a common Bernoulli disagreement probability. Define
 (D_i=1) when any compared candidate set differs on any evaluated query in
 cluster (i), and let (p_D=\Pr(D_i=1)). For a cluster-equal metric bounded in
 ([0,1]), Proposition 1 applies at the cluster level, so the absolute population
@@ -106,6 +108,10 @@ U_{CP}(0,n;\alpha)=1-\alpha^{1/n}.
 \]
 
 This certificate adds a population-level uncertainty statement to the
-deterministic sample audit. It requires independent clusters and a disagreement
-definition frozen before labels. Passing it only means that a labeled
-comparison can be informative; it does not predict effect sign or quality.
+deterministic sample audit. Exact binomial coverage requires IID or
+exchangeable cluster indicators with a common disagreement probability and a
+disagreement definition frozen before labels. If the evaluated clusters are a
+fully enumerated fixed cohort rather than a sample from a defined
+superpopulation, the observed disagreement is descriptive and this sampling
+coverage statement is not invoked. When the stop condition does not hold,
+labels may open; that outcome does not predict effect sign or quality.

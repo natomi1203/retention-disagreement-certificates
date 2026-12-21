@@ -7,6 +7,7 @@
       "decision": "label_admission_informative_but_not_quality_assured",
       "disagreeing_clusters": 4096,
       "minimum_effect_of_interest": 0.005,
+      "operational_admission_disagreement_threshold": 0.02,
       "observed_disagreement_rate": 1.0,
       "one_sided_upper_disagreement_probability": 1.0,
       "total_clusters": 4096
@@ -42,11 +43,19 @@
     "amendment": "48a8567037c055d7092594ac1d1177db100bdebe70d11d41206bb9e8d2fc17ff",
     "online_retail_label_free_disagreement": "b165e1509fb7ba8c45384002383142b28f550e628deda3fd119dfc9ee29aa149",
     "online_retail_population": "409f218b8487a7aee1b51ac4bfec7fddff34c6cd218fc32e23ab979cf83d6f83",
-    "reference_implementation": "a54cef08d0469bbd07c7c17843092ef71d7a323a7357efa1a21fa10688365ba8"
+    "reference_implementation": "0b49f98e124d6b03510ef0cc3cfff5b042eb6764a21ab5b85ed127a5310d9855"
   },
   "minimum_effect_of_interest": 0.005,
   "production_authorization": false,
   "schema_version": "ptd_disagreement_effect_certificates_v1",
   "state": "posthoc_label_free_finite_sample_certificates_complete",
-  "statistical_unit": "independent_customer_or_user_cluster; Amazon pilot is used only as the all-disagreeing admission contrast"
+  "empirical_sampling_classification": "All reported empirical cohorts are fixed by deterministic eligibility, time-window, hash, or storage-slice rules; none is represented as a probability sample.",
+  "reported_cap_role": "For Online Retail II, the exact fixed-cohort bounded-metric cap is zero because every compared candidate set is identical. The nonzero Clopper-Pearson caps are model-based superpopulation sensitivity analyses.",
+  "statistical_model": "For a superpopulation confidence statement, cluster disagreement indicators are IID or exchangeable Bernoulli draws with a common probability. A fully enumerated fixed cohort is descriptive rather than a sampling-based superpopulation statement.",
+  "statistical_unit": "customer_or_user_cluster; repeated query rows are collapsed within cluster; Amazon pilot is used only as the all-disagreeing admission contrast",
+  "threshold_roles": {
+    "amazon_operational_admission_screen": 0.02,
+    "bounded_metric_effect_reference": 0.005,
+    "interpretation": "The 2% screen authorizes the Amazon workflow; the 0.5% value is the common bounded-effect reference reported by the post hoc certificate. They are distinct thresholds."
+  }
 }

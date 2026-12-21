@@ -5,8 +5,8 @@ title: "Before Opening Labels: Finite-Sample Retention-Disagreement Certificates
 authors:
   - family-names: Tomita
     given-names: Naoyuki
-date-released: 2026-12-15
-version: 1.0.0
+date-released: 2026-12-22
+version: 1.2.0
 abstract: "A finite-sample label-admission certificate for determining whether frozen tree-retrieval aggregation rules can produce a practically relevant candidate-set contrast before behavioral labels are opened."
 keywords:
   - recommender systems
